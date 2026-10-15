@@ -29,12 +29,37 @@ import {
   findServicePath,
   providerJoinPath,
 } from "../../../../shared/marketplace/publicPaths";
+import {
+  workspaceHome,
+  workspaceLabelKey,
+} from "../../../../shared/navigation/navModel";
+import { Menu as MenuIcon } from "../../../../shared/ui/icons";
 import { usePublicEntry } from "../../../auth/PublicEntryContext";
 
 const NAV_LINKS = [
   { hash: "categories", labelKey: "public.nav.findServices" as const },
   { hash: "how-it-works", labelKey: "public.nav.howItWorks" as const },
 ];
+
+function DrawerSectionTitle({ children, first }: { children: string; first?: boolean }) {
+  return (
+    <Typography
+      component="p"
+      sx={{
+        mt: first ? 1.25 : 2.25,
+        mb: 0.5,
+        px: 2,
+        fontSize: "0.75rem",
+        fontWeight: 600,
+        letterSpacing: 0.2,
+        color: "text.secondary",
+        textAlign: "right",
+      }}
+    >
+      {children}
+    </Typography>
+  );
+}
 
 function scrollToSection(hash: string) {
   const el = document.getElementById(hash);
@@ -49,10 +74,9 @@ export function PublicHeader() {
   const navigate = useNavigate();
   const location = useLocation();
   const { isAuthenticated, user } = useAuth();
-  const { defaultPath, capabilities } = useWorkspaceAccess();
+  const { defaultPath, capabilities, workspaces } = useWorkspaceAccess();
   const { openCustomerLogin } = usePublicEntry();
   const findPath = findServicePath(isAuthenticated, user?.roles, undefined, capabilities);
-  const drawerAnchor = theme.direction === "rtl" ? "right" : "left";
   const menuId = useId();
   const authMenuId = useId();
   const [authMenuEl, setAuthMenuEl] = useState<HTMLElement | null>(null);
@@ -138,9 +162,9 @@ export function PublicHeader() {
       <Container maxWidth="lg" disableGutters>
         <Toolbar
           disableGutters
+          dir={theme.direction}
+          style={{ display: "grid", gridTemplateColumns: "auto minmax(0, 1fr) auto" }}
           sx={{
-            display: "grid",
-            gridTemplateColumns: "auto minmax(0, 1fr) auto",
             columnGap: { xs: 1, sm: 2 },
             alignItems: "center",
             px: { xs: 1.5, sm: 3 },
@@ -157,39 +181,53 @@ export function PublicHeader() {
                 aria-controls={menuId}
                 onClick={() => setOpen(true)}
               >
-                <Typography component="span" fontWeight={700} aria-hidden>
-                  ≡
-                </Typography>
+                <MenuIcon aria-hidden />
               </IconButton>
-            ) : null}
+            ) : (
+              <Stack
+                component={RouterLink}
+                to="/"
+                direction="row"
+                spacing={1}
+                alignItems="center"
+                sx={{ color: "inherit", textDecoration: "none", minWidth: 0 }}
+              >
+                <Box
+                  aria-hidden
+                  sx={{
+                    width: 28,
+                    height: 28,
+                    borderRadius: 1,
+                    bgcolor: "primary.main",
+                    flexShrink: 0,
+                  }}
+                />
+                <Typography variant="h6" component="span" noWrap sx={{ fontWeight: 700 }}>
+                  {t("app.name")}
+                </Typography>
+              </Stack>
+            )}
+          </Stack>
+          {compactNav ? (
             <Stack
               component={RouterLink}
               to="/"
               direction="row"
               spacing={1}
               alignItems="center"
+              justifyContent="center"
               sx={{ color: "inherit", textDecoration: "none", minWidth: 0 }}
             >
-              <Box
-                aria-hidden
-                sx={{
-                  width: 28,
-                  height: 28,
-                  borderRadius: 1,
-                  bgcolor: "primary.main",
-                  flexShrink: 0,
-                }}
-              />
-              <Typography variant="h6" component="span" noWrap sx={{ fontWeight: 700 }}>
+              <Typography variant="subtitle1" component="span" noWrap fontWeight={700}>
                 {t("app.name")}
               </Typography>
             </Stack>
-          </Stack>
-          {!compactNav ? (
+          ) : (
             <Stack
               direction="row"
               spacing={0.5}
               sx={{ minWidth: 0, justifyContent: "flex-start" }}
+              style={{ flexDirection: "row" }}
               component="nav"
               aria-label={t("public.nav.findServices")}
             >
@@ -199,11 +237,15 @@ export function PublicHeader() {
                 </Button>
               ))}
             </Stack>
-          ) : (
-            <Box />
           )}
-          <Stack direction="row" spacing={1} sx={{ alignItems: "center", justifyContent: "flex-end" }}>
-            {localeToggle}
+          <Stack
+            direction="row"
+            spacing={1}
+            alignItems="center"
+            justifyContent="flex-end"
+            style={{ flexDirection: "row" }}
+          >
+            {!compactNav ? localeToggle : null}
             {!isAuthenticated && !compactNav ? (
               <>
                 <Button
@@ -258,66 +300,134 @@ export function PublicHeader() {
         </Toolbar>
       </Container>
       <Drawer
-        anchor={drawerAnchor}
+        anchor="right"
         open={open}
         onClose={() => setOpen(false)}
         ModalProps={{ keepMounted: true }}
-        sx={{ "& .MuiDrawer-paper": { width: { xs: "min(100%, 300px)" } } }}
+        slotProps={{
+          paper: {
+            // Inline styles are not flipped by stylis-plugin-rtl, so the paper
+            // stays on the physical right edge even when the theme is RTL.
+            style: {
+              left: "auto",
+              right: 0,
+              width: "min(100%, 300px)",
+              maxWidth: "100%",
+              boxSizing: "border-box",
+              direction: "rtl",
+              textAlign: "right",
+            },
+          },
+        }}
       >
-        <Box id={menuId} sx={{ p: 2 }} role="presentation">
-          <Typography variant="subtitle1" sx={{ mb: 1 }}>
+        <Box
+          id={menuId}
+          dir="rtl"
+          role="presentation"
+          sx={{
+            py: 2,
+            px: 0.5,
+            direction: "rtl",
+            textAlign: "right",
+          }}
+        >
+          <Typography
+            variant="subtitle1"
+            fontWeight={700}
+            sx={{ px: 2, mb: 0.5, textAlign: "right" }}
+          >
             {t("app.name")}
           </Typography>
-          <List>
+          {isAuthenticated ? (
+            <Typography
+              variant="caption"
+              color="text.secondary"
+              sx={{ display: "block", px: 2, mb: 0.5, textAlign: "right" }}
+            >
+              {t("nav.currentWorkspace")}
+            </Typography>
+          ) : null}
+          <DrawerSectionTitle first>{t("nav.section.discover")}</DrawerSectionTitle>
+          <List disablePadding>
             {NAV_LINKS.map((link) => (
               <ListItemButton key={link.hash} onClick={() => goSection(link.hash)}>
-                <ListItemText primary={t(link.labelKey)} />
+                <ListItemText
+                  primary={t(link.labelKey)}
+                  sx={{ my: 0, textAlign: "right" }}
+                  primaryTypographyProps={{ fontWeight: 600, textAlign: "right" }}
+                />
               </ListItemButton>
             ))}
             <ListItemButton onClick={() => goSection("for-professionals")}>
-              <ListItemText primary={t("public.nav.forProfessionals")} />
+              <ListItemText
+                primary={t("public.nav.forProfessionals")}
+                sx={{ my: 0, textAlign: "right" }}
+                primaryTypographyProps={{ fontWeight: 600, textAlign: "right" }}
+              />
             </ListItemButton>
-            {!isAuthenticated ? (
-              <>
-                <ListItemButton onClick={chooseCustomer}>
+          </List>
+          {isAuthenticated ? (
+            <>
+              <DrawerSectionTitle>{t("nav.switchWorkspace")}</DrawerSectionTitle>
+              <List disablePadding>
+                {workspaces.map((ws) => (
+                  <ListItemButton key={ws} onClick={() => go(workspaceHome[ws])}>
+                    <ListItemText
+                      primary={t(workspaceLabelKey[ws])}
+                      sx={{ my: 0, textAlign: "right" }}
+                      primaryTypographyProps={{ fontWeight: 600, textAlign: "right" }}
+                    />
+                  </ListItemButton>
+                ))}
+              </List>
+            </>
+          ) : (
+            <>
+              <DrawerSectionTitle>{t("auth.signIn")}</DrawerSectionTitle>
+              <List disablePadding>
+                <ListItemButton onClick={chooseCustomer} sx={{ alignItems: "flex-start" }}>
                   <ListItemText
                     primary={t("auth.customer.title")}
                     secondary={t("auth.customer.description")}
+                    sx={{ my: 0, textAlign: "right" }}
+                    primaryTypographyProps={{ fontWeight: 600, textAlign: "right" }}
+                    secondaryTypographyProps={{ color: "text.secondary", textAlign: "right" }}
                   />
                 </ListItemButton>
-                <ListItemButton onClick={chooseProvider}>
+                <ListItemButton onClick={chooseProvider} sx={{ alignItems: "flex-start" }}>
                   <ListItemText
                     primary={t("auth.provider.title")}
                     secondary={t("auth.provider.description")}
+                    sx={{ my: 0, textAlign: "right" }}
+                    primaryTypographyProps={{ fontWeight: 600, textAlign: "right" }}
+                    secondaryTypographyProps={{ color: "text.secondary", textAlign: "right" }}
                   />
                 </ListItemButton>
-              </>
-            ) : null}
-            <ListItemButton
-              onClick={() => {
-                if (isAuthenticated) {
-                  go(primaryPath);
-                  return;
-                }
-                chooseRequestService();
-              }}
-            >
-              <ListItemText
-                primary={isAuthenticated ? t("public.nav.workspace") : t("public.hero.requestService")}
-              />
-            </ListItemButton>
+                <ListItemButton onClick={chooseRequestService}>
+                  <ListItemText
+                    primary={t("public.hero.requestService")}
+                    sx={{ my: 0, textAlign: "right" }}
+                    primaryTypographyProps={{ fontWeight: 600, textAlign: "right" }}
+                  />
+                </ListItemButton>
+              </List>
+            </>
+          )}
+          <DrawerSectionTitle>{t("nav.section.settings")}</DrawerSectionTitle>
+          <List disablePadding>
             <ListItemButton
               onClick={() => {
                 changeAppLocale(locale === "fa-IR" ? "en-US" : "fa-IR");
                 setOpen(false);
               }}
             >
-              <ListItemText primary={locale === "fa-IR" ? t("locale.en") : t("locale.fa")} />
+              <ListItemText
+                primary={locale === "fa-IR" ? t("locale.en") : t("locale.fa")}
+                sx={{ my: 0, textAlign: "right" }}
+                primaryTypographyProps={{ fontWeight: 600, textAlign: "right" }}
+              />
             </ListItemButton>
           </List>
-          <Button fullWidth onClick={() => setOpen(false)}>
-            {t("public.nav.closeMenu")}
-          </Button>
         </Box>
       </Drawer>
     </AppBar>

@@ -10,11 +10,12 @@ export default defineConfig({
 
   server: {
     host: "0.0.0.0",
-    port: 5173,
+    port: 5173
+    ,
 
 proxy: {
   "/api": {
-    target: "http://192.168.182.71:5262",
+    target: "http://0.0.0.0:5262",
     changeOrigin: true,
   },
 },

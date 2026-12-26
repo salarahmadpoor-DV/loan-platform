@@ -14,7 +14,8 @@ public sealed class CreateReviewCommandHandlerTests
         var deal = MarketplaceGraph.ProviderDeal();
         var execution = ServiceExecution.Create(deal.Id, null).WithId(1);
         execution.Start();
-        execution.Complete();
+        execution.ReportCompletion();
+        execution.ConfirmCompletion();
         deal.ServiceExecutions.Add(execution);
         return deal;
     }

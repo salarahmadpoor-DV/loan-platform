@@ -629,6 +629,7 @@ export const messageKeys = [
   "provider.requests.retry",
   "provider.requests.location",
   "provider.requests.noLocation",
+  "provider.requests.alreadyProposed",
   "provider.requests.category",
   "provider.requests.requestId",
   "provider.requests.serviceSummary",

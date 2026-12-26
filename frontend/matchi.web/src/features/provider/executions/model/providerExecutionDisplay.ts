@@ -12,6 +12,9 @@ export function providerExecutionStatusLabel(status: string): string {
   if (key === "completed") {
     return t("provider.executions.status.Completed");
   }
+  if (key === "awaitingcustomerconfirmation") {
+    return t("deal.execution.status.AwaitingCustomerConfirmation");
+  }
   if (key === "cancelled") {
     return t("provider.executions.status.Cancelled");
   }

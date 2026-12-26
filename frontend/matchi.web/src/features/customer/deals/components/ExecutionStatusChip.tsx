@@ -16,6 +16,9 @@ function executionTone(status: string): StatusTone {
   if (key === "completed") {
     return "success";
   }
+  if (key === "awaitingcustomerconfirmation") {
+    return "warning";
+  }
   if (key === "cancelled") {
     return "danger";
   }

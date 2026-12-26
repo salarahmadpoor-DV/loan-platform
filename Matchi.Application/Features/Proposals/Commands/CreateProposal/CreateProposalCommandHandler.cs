@@ -100,6 +100,19 @@ public sealed class CreateProposalCommandHandler : IRequestHandler<CreateProposa
                 command.ExpireAt);
         }
 
+        var alreadyProposed = await _proposalRepository.ExistsForRequestByPartyAsync(
+            command.RequestId,
+            asProvider ? partyId : null,
+            asProvider ? null : partyId,
+            cancellationToken);
+        if (alreadyProposed)
+        {
+            throw new ValidationException(new[]
+            {
+                new ValidationFailure("requestId", "This party has already submitted a proposal for this request.")
+            });
+        }
+
         foreach (var item in items)
         {
             proposal.AddItem(item.ItemType == "Service"

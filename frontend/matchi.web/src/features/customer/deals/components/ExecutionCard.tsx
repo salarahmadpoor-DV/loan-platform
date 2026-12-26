@@ -10,7 +10,6 @@ import type { ServiceExecution } from "../api/dealTypes";
 import { useExecutionAssignments } from "../hooks/useExecutionAssignments";
 import { formatExecutionSchedule } from "../model/dealDisplay";
 import { useConfirmExecutionCompletion } from "../hooks/useConfirmExecutionCompletion";
-import { ErrorAlert } from "../../../../shared/ui/ErrorAlert";
 import { ExecutionAssignmentInfo } from "./ExecutionAssignmentInfo";
 import { ExecutionStatusChip } from "./ExecutionStatusChip";
 

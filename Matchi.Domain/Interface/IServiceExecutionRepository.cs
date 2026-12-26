@@ -24,6 +24,11 @@ public interface IServiceExecutionRepository
         long userId,
         CancellationToken cancellationToken = default);
 
+    Task<ServiceExecution?> GetTrackedForCustomerAsync(
+        long executionId,
+        long userId,
+        CancellationToken cancellationToken = default);
+
     Task<ServiceExecution?> GetTrackedForPartyAsync(
         long executionId,
         long userId,

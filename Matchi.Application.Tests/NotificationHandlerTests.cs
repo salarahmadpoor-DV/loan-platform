@@ -214,7 +214,7 @@ public sealed class NotificationWorkflowTests
     }
 
     [Fact]
-    public async Task CompleteExecution_NotifiesCustomer()
+    public async Task CompleteExecution_NotifiesCustomerThatConfirmationIsRequired()
     {
         var deal = MarketplaceGraph.ProviderDeal();
         var execution = ServiceExecution.Create(deal.Id, null).WithId(1);
@@ -231,7 +231,7 @@ public sealed class NotificationWorkflowTests
 
         Assert.Contains(
             notifications.Created,
-            x => x.UserId == MarketplaceGraph.CustomerUserId && x.Definition.Type == NotificationTypes.ExecutionCompleted);
+            x => x.UserId == MarketplaceGraph.CustomerUserId && x.Definition.Type == NotificationTypes.ExecutionAwaitingCustomerConfirmation);
         Assert.DoesNotContain(notifications.Created, x => x.UserId == MarketplaceGraph.ProviderUserId);
     }
 

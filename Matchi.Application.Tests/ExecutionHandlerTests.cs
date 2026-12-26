@@ -172,7 +172,7 @@ public sealed class ServiceExecutionLifecycleHandlerTests
     }
 
     [Fact]
-    public async Task Complete_RejectsWhenStillPending()
+    public async Task ReportCompletion_RejectsWhenStillPending()
     {
         var execution = ServiceExecution.Create(1, null).WithId(1);
         var handler = new CompleteServiceExecutionCommandHandler(
@@ -205,7 +205,7 @@ public sealed class ServiceExecutionLifecycleHandlerTests
     }
 
     [Fact]
-    public async Task Complete_ValidThenRejectsRepeat()
+    public async Task ReportCompletion_ValidThenRejectsRepeat()
     {
         var execution = ServiceExecution.Create(1, null).WithId(1);
         execution.Start();
@@ -217,7 +217,7 @@ public sealed class ServiceExecutionLifecycleHandlerTests
             TestNotifications.Recipients());
 
         var status = await handler.Handle(new CompleteServiceExecutionCommand(1), CancellationToken.None);
-        Assert.Equal("Completed", status);
+        Assert.Equal("AwaitingCustomerConfirmation", status);
         await Assert.ThrowsAsync<ValidationException>(() =>
             handler.Handle(new CompleteServiceExecutionCommand(1), CancellationToken.None));
     }

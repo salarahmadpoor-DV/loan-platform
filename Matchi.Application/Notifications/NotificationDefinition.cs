@@ -132,6 +132,15 @@ public static class NotificationCatalog
             executionId,
             "/customer/deals");
 
+    public static NotificationDefinition ExecutionAwaitingCustomerConfirmation(long executionId) =>
+        new(
+            NotificationTypes.ExecutionAwaitingCustomerConfirmation,
+            "تأیید انجام خدمت",
+            "ارائه‌دهنده اعلام کرده است که خدمت انجام شده است. لطفاً انجام آن را بررسی و تأیید کنید.",
+            NotificationEntityTypes.ServiceExecution,
+            executionId,
+            "/customer/deals");
+
     public static NotificationDefinition ExecutionCancelled(long executionId) =>
         new(
             NotificationTypes.ExecutionCancelled,

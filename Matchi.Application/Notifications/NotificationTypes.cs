@@ -15,6 +15,7 @@ public static class NotificationTypes
     public const string ProviderAssigned = "ProviderAssigned";
     public const string ExecutionStarted = "ExecutionStarted";
     public const string ExecutionCompleted = "ExecutionCompleted";
+    public const string ExecutionAwaitingCustomerConfirmation = "ExecutionAwaitingCustomerConfirmation";
     public const string ExecutionCancelled = "ExecutionCancelled";
 }
 

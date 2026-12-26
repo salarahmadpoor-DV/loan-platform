@@ -118,14 +118,14 @@ public class ServiceExecution : TimestampedEntity
         SetUpdated();
     }
 
-    public void Complete()
+    public void ReportCompletion()
     {
         if (!string.Equals(Status, "InProgress", StringComparison.Ordinal))
-            throw new InvalidOperationException("Only an in-progress execution can be completed.");
+            throw new InvalidOperationException("Only an in-progress execution can be reported as completed.");
         if (!StartedAt.HasValue)
             throw new InvalidOperationException("An execution cannot be completed before it is started.");
 
-        Status = "Completed";
+        Status = "AwaitingCustomerConfirmation";
         CompletedAt = DateTime.UtcNow;
         SetUpdated();
     }

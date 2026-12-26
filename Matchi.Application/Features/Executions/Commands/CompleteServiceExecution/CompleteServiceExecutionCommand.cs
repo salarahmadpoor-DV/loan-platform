@@ -42,7 +42,7 @@ public sealed class CompleteServiceExecutionCommandHandler : IRequestHandler<Com
 
         try
         {
-            execution.Complete();
+            execution.ReportCompletion();
         }
         catch (InvalidOperationException ex)
         {
@@ -54,7 +54,7 @@ public sealed class CompleteServiceExecutionCommandHandler : IRequestHandler<Com
         var parties = await _recipients.ExecutionPartyUserIdsAsync(execution, cancellationToken);
         await _notifications.NotifyManyAsync(
             parties,
-            NotificationCatalog.ExecutionCompleted(execution.Id),
+            NotificationCatalog.ExecutionAwaitingCustomerConfirmation(execution.Id),
             cancellationToken,
             excludeUserId: userId);
 

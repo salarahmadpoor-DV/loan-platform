@@ -50,16 +50,16 @@ public sealed class ServiceExecutionDomainTests
     }
 
     [Fact]
-    public void Complete_RequiresInProgress_SetsUtcCompletedAt_AndRejectsRepeat()
+    public void ReportCompletion_RequiresInProgress_SetsUtcCompletedAt_AndRejectsRepeat()
     {
         var execution = ServiceExecution.Create(1, null);
-        Assert.Throws<InvalidOperationException>(() => execution.Complete());
+        Assert.Throws<InvalidOperationException>(() => execution.ReportCompletion());
         execution.Start();
-        execution.Complete();
-        Assert.Equal("Completed", execution.Status);
+        execution.ReportCompletion();
+        Assert.Equal("AwaitingCustomerConfirmation", execution.Status);
         Assert.NotNull(execution.CompletedAt);
         Assert.True(Math.Abs((DateTime.UtcNow - execution.CompletedAt!.Value).TotalSeconds) < 5);
-        Assert.Throws<InvalidOperationException>(() => execution.Complete());
+        Assert.Throws<InvalidOperationException>(() => execution.ReportCompletion());
     }
 
     [Fact]
@@ -74,17 +74,18 @@ public sealed class ServiceExecutionDomainTests
     }
 
     [Fact]
-    public void Cancel_RejectsCompletedAndCancelled()
+    public void Cancel_RejectsRepeatedCancellation_AndAllowsCancellationBeforeCustomerConfirmation()
     {
         var pending = ServiceExecution.Create(1, null);
         pending.Cancel();
         Assert.Equal("Cancelled", pending.Status);
         Assert.Throws<InvalidOperationException>(() => pending.Cancel());
 
-        var completed = ServiceExecution.Create(2, null);
-        completed.Start();
-        completed.Complete();
-        Assert.Throws<InvalidOperationException>(() => completed.Cancel());
+        var awaitingConfirmation = ServiceExecution.Create(2, null);
+        awaitingConfirmation.Start();
+        awaitingConfirmation.ReportCompletion();
+        awaitingConfirmation.Cancel();
+        Assert.Equal("Cancelled", awaitingConfirmation.Status);
     }
 }
 

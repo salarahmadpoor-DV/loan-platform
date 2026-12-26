@@ -77,6 +77,17 @@ internal sealed class FakeServiceExecutionRepository : IServiceExecutionReposito
         CancellationToken cancellationToken = default) =>
         Task.FromResult(Tracked is not null && Tracked.Id == executionId ? Tracked : null);
 
+    public Task<ServiceExecution?> GetTrackedForCustomerAsync(
+        long executionId,
+        long userId,
+        CancellationToken cancellationToken = default) =>
+        Task.FromResult(
+            Tracked is not null
+            && Tracked.Id == executionId
+            && (StartCompleteUserId is null || StartCompleteUserId == userId)
+                ? Tracked
+                : null);
+
     public Task<ServiceExecution?> GetTrackedForPartyAsync(
         long executionId,
         long userId,

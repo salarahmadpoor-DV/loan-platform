@@ -38,7 +38,8 @@ export function CreateProviderProposalPage() {
 
   const requestPath =
     requestId != null ? `/provider/requests/${requestId}` : "/provider/requests";
-  const canSubmit = !inboxItem || isRequestOpen(inboxItem.status);
+  const canSubmit =
+    !inboxItem || (isRequestOpen(inboxItem.status) && !inboxItem.hasSubmittedProposal);
   const serverErrors = create.isError ? mapProposalApiFieldErrors(create.error) : undefined;
 
   if (requestId == null) {
@@ -154,7 +155,9 @@ export function CreateProviderProposalPage() {
 
       {!canSubmit ? (
         <Alert severity="warning" sx={{ mt: 2 }} role="status">
-          {t("provider.proposalCreate.notOpen")}
+          {inboxItem?.hasSubmittedProposal
+            ? t("provider.requests.alreadyProposed")
+            : t("provider.proposalCreate.notOpen")}
         </Alert>
       ) : null}
 

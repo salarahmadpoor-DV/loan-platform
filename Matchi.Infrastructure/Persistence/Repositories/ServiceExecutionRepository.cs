@@ -130,6 +130,20 @@ public sealed class ServiceExecutionRepository : IServiceExecutionRepository
             .ToListAsync(cancellationToken);
     }
 
+    public Task<ServiceExecution?> GetTrackedForCustomerAsync(
+        long executionId,
+        long userId,
+        CancellationToken cancellationToken = default)
+    {
+        return QueryTracked()
+            .FirstOrDefaultAsync(
+                e => e.Id == executionId
+                     && !e.Deal.IsDeleted
+                     && !e.Deal.Request.IsDeleted
+                     && e.Deal.Request.Customer.UserId == userId,
+                cancellationToken);
+    }
+
     public Task<ServiceExecution?> GetTrackedForPartyAsync(
         long executionId,
         long userId,

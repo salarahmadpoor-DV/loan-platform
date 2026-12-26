@@ -1,4 +1,4 @@
-import { getJson } from "../../../../shared/api/httpClient";
+import { getJson, postJson } from "../../../../shared/api/httpClient";
 import type {
   DealDetail,
   DealSummary,
@@ -16,6 +16,13 @@ export function getDealById(dealId: number): Promise<DealDetail> {
 
 export function getDealExecutions(dealId: number): Promise<ServiceExecution[]> {
   return getJson<ServiceExecution[]>(`/api/deals/${dealId}/executions`);
+}
+
+export function confirmExecutionCompletion(executionId: number): Promise<{ executionId: number; status: string }> {
+  return postJson<{ executionId: number; status: string }, Record<string, never>>(
+    `/api/executions/${executionId}/confirm`,
+    {},
+  );
 }
 
 export function getExecutionAssignments(

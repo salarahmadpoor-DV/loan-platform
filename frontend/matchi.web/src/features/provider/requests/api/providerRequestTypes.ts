@@ -8,6 +8,8 @@ export type ProviderInboxLocation = {
 export type ProviderRequestInboxItem = {
   requestId: number;
   requestType: string;
+  title: string;
+  description: string | null;
   serviceSummary: string | null;
   categorySummary: string | null;
   location: ProviderInboxLocation | null;

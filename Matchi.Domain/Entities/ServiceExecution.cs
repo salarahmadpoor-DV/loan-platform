@@ -130,6 +130,15 @@ public class ServiceExecution : TimestampedEntity
         SetUpdated();
     }
 
+    public void ConfirmCompletion()
+    {
+        if (!string.Equals(Status, "AwaitingCustomerConfirmation", StringComparison.Ordinal))
+            throw new InvalidOperationException("Only an execution awaiting customer confirmation can be confirmed.");
+
+        Status = "Completed";
+        SetUpdated();
+    }
+
     public void Cancel()
     {
         if (string.Equals(Status, "AwaitingCustomerConfirmation", StringComparison.Ordinal)

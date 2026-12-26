@@ -159,7 +159,7 @@ export const enUS: Record<MessageKey, string> = {
   "public.how.step3.body": "Review details, then accept one proposal.",
   "public.how.step4.title": "Choose the right professional",
   "public.how.step4.body": "Deal, execution, and review follow on the live path.",
-  "Meet Matchi professionals",
+  "public.pros.title": "Meet Matchi professionals",
   "public.pros.subtitle":
     "These are sample cards for layout preview. Real professional profiles appear when connected to provider accounts.",
   "public.pros.viewProfile": "View profile",

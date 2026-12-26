@@ -8,6 +8,8 @@ public sealed record ProviderInboxLocationDto(
 public sealed record ProviderRequestInboxItemDto(
     long RequestId,
     string RequestType,
+    string Title,
+    string? Description,
     string? ServiceSummary,
     string? CategorySummary,
     ProviderInboxLocationDto? Location,

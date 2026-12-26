@@ -223,6 +223,50 @@ public sealed class ServiceExecutionLifecycleHandlerTests
     }
 
     [Fact]
+    public async Task ConfirmCompletion_ValidThenRejectsRepeat()
+    {
+        var execution = ServiceExecution.Create(1, null).WithId(1);
+        execution.Start();
+        execution.ReportCompletion();
+        var executions = new FakeServiceExecutionRepository
+        {
+            Tracked = execution,
+            StartCompleteUserId = MarketplaceGraph.CustomerUserId
+        };
+        var handler = new ConfirmServiceExecutionCommandHandler(
+            new FakeCurrentUser(MarketplaceGraph.CustomerUserId),
+            executions);
+
+        var status = await handler.Handle(
+            new ConfirmServiceExecutionCommand(1),
+            CancellationToken.None);
+
+        Assert.Equal("Completed", status);
+        Assert.Equal(1, executions.SaveCount);
+        await Assert.ThrowsAsync<ValidationException>(() =>
+            handler.Handle(new ConfirmServiceExecutionCommand(1), CancellationToken.None));
+    }
+
+    [Fact]
+    public async Task ConfirmCompletion_RejectsNonCustomer()
+    {
+        var execution = ServiceExecution.Create(1, null).WithId(1);
+        execution.Start();
+        execution.ReportCompletion();
+        var executions = new FakeServiceExecutionRepository
+        {
+            Tracked = execution,
+            StartCompleteUserId = MarketplaceGraph.CustomerUserId
+        };
+        var handler = new ConfirmServiceExecutionCommandHandler(
+            new FakeCurrentUser(MarketplaceGraph.ProviderUserId),
+            executions);
+
+        await Assert.ThrowsAsync<KeyNotFoundException>(() =>
+            handler.Handle(new ConfirmServiceExecutionCommand(1), CancellationToken.None));
+    }
+
+    [Fact]
     public async Task Cancel_ValidAndCancelsAssignedRows()
     {
         var execution = ServiceExecution.Create(1, 7).WithId(1);

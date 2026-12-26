@@ -152,7 +152,7 @@ function ProviderRequestDetailBody({ item }: { item: ProviderRequestInboxItem })
         {t("request.detail.created", { date: formatDateTime(item.createdDate) })}
       </Typography>
 
-      {isRequestOpen(item.status) ? (
+      {isRequestOpen(item.status) && !item.hasSubmittedProposal ? (
         <Button
           component={RouterLink}
           to={`/provider/requests/${item.requestId}/proposal`}
@@ -162,6 +162,12 @@ function ProviderRequestDetailBody({ item }: { item: ProviderRequestInboxItem })
         >
           {t("provider.proposalCreate.create")}
         </Button>
+      ) : null}
+
+      {item.hasSubmittedProposal ? (
+        <Typography variant="body2" color="text.secondary">
+          {t("provider.requests.alreadyProposed")}
+        </Typography>
       ) : null}
 
       <Button

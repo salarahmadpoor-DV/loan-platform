@@ -453,6 +453,17 @@ internal sealed class FakeProposalRepository : IProposalRepository
         return Task.CompletedTask;
     }
 
+    public Task<bool> ExistsForRequestByPartyAsync(
+        long requestId,
+        long? providerId,
+        long? businessId,
+        CancellationToken cancellationToken = default) =>
+        Task.FromResult(Added.Concat(OwnedRequestProposals).Any(proposal =>
+            proposal.RequestId == requestId
+            && !proposal.IsDeleted
+            && proposal.ProviderId == providerId
+            && proposal.BusinessId == businessId));
+
     public Task UpdateAsync(CancellationToken cancellationToken = default) => Task.CompletedTask;
 
     public Task<bool> IsRequestOwnedByUserAsync(

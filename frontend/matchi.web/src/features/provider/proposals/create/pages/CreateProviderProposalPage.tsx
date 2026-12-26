@@ -117,6 +117,12 @@ export function CreateProviderProposalPage() {
                 <StatusChip label={requestKindLabel(inboxItem.requestType)} tone="info" />
                 <RequestStatusChip status={inboxItem.status} />
               </Stack>
+              <Typography variant="subtitle2" sx={{ mt: 1 }}>
+                {t("request.detail.description")}
+              </Typography>
+              <Typography variant="body2" sx={{ whiteSpace: "pre-wrap" }}>
+                {inboxItem.description?.trim() || t("request.detail.noDescription")}
+              </Typography>
               <Typography variant="body2" sx={{ mt: 0.5 }}>
                 {inboxItem.serviceSummary?.trim()
                   ? inboxItem.serviceSummary

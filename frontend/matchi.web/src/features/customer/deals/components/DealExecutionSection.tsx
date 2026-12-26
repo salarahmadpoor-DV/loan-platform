@@ -55,7 +55,7 @@ export function DealExecutionSection({ dealId, requestType }: DealExecutionSecti
             <Alert severity="info">{t("deal.execution.waitingProvider")}</Alert>
           ) : null}
           {data.map((execution) => (
-            <ExecutionCard key={execution.id} execution={execution} />
+            <ExecutionCard key={execution.id} dealId={dealId} execution={execution} />
           ))}
         </Stack>
       ) : null}

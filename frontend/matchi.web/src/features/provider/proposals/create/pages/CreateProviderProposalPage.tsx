@@ -106,7 +106,7 @@ export function CreateProviderProposalPage() {
       <AppCard>
         <Stack spacing={1}>
           <Typography variant="subtitle1">
-            {inboxItem ? inboxHeading(inboxItem) : t("provider.requests.requestId", { id: requestId })}
+            {inboxItem ? inboxItem.title : t("provider.requests.requestId", { id: requestId })}
           </Typography>
           <Typography variant="body2" color="text.secondary">
             {t("provider.proposalCreate.body", { id: requestId })}

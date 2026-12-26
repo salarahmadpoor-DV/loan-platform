@@ -52,7 +52,7 @@ export function ProviderRequestDetailPage() {
   return (
     <Box sx={{ maxWidth: 800, mx: "auto" }}>
       <PageHeader
-        title={item ? inboxHeading(item) : t("provider.requests.detailTitle")}
+        title={item ? item.title : t("provider.requests.detailTitle")}
         description={t("provider.requests.detailDescription")}
         action={backToMarketplace}
       />

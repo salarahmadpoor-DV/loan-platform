@@ -9,22 +9,28 @@ type CategoryCardProps = {
   onSelect: (category: HomeCategoryView) => void;
 };
 
-const CATEGORY_PHOTOS: Record<string, string> = {
-  home: "https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=700&q=80",
-  tech: "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=700&q=80",
-  business: "https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=700&q=80",
-  design: "https://images.unsplash.com/photo-1494438639946-1ebd1d20bf85?auto=format&fit=crop&w=700&q=80",
-  marketing: "https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=700&q=80",
-  legal: "https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=700&q=80",
-  accounting: "https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=700&q=80",
-  education: "https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=700&q=80",
-  auto: "https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=700&q=80",
-  health: "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=700&q=80",
-};
+const CATEGORY_PHOTOS = [
+  { keys: ["home", "repair", "house", "تعمیر", "خانه", "نظافت", "لوله"], url: "https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=700&q=80" },
+  { keys: ["tech", "computer", "software", "فناوری", "کامپیوتر", "رایانه"], url: "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=700&q=80" },
+  { keys: ["business", "office", "کسب", "اداری"], url: "https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=700&q=80" },
+  { keys: ["design", "creative", "طراحی", "دکور"], url: "https://images.unsplash.com/photo-1494438639946-1ebd1d20bf85?auto=format&fit=crop&w=700&q=80" },
+  { keys: ["marketing", "بازاریابی", "تبلیغات"], url: "https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=700&q=80" },
+  { keys: ["legal", "حقوق"], url: "https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=700&q=80" },
+  { keys: ["account", "finance", "حساب", "مالی"], url: "https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=700&q=80" },
+  { keys: ["education", "learn", "آموزش", "تدریس"], url: "https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=700&q=80" },
+  { keys: ["auto", "car", "خودرو", "ماشین"], url: "https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=700&q=80" },
+  { keys: ["health", "beauty", "wellness", "سلامت", "زیبایی"], url: "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=700&q=80" },
+];
+
+function categoryPhoto(category: HomeCategoryView) {
+  const identity = `${category.id} ${category.title}`.toLowerCase();
+  return CATEGORY_PHOTOS.find(({ keys }) => keys.some((key) => identity.includes(key)))?.url
+    ?? CATEGORY_PHOTOS[0].url;
+}
 
 export function CategoryCard({ category, onSelect }: CategoryCardProps) {
   const Glyph = categoryGlyph(category.id, category.title);
-  const photo = CATEGORY_PHOTOS[category.id.toLowerCase()] ?? CATEGORY_PHOTOS.home;
+  const photo = categoryPhoto(category);
 
   return (
     <AppCard

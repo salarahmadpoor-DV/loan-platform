@@ -1,9 +1,12 @@
-import { Box } from "@mui/material";
+import { Box, Chip, Stack, Typography } from "@mui/material";
 import { matchiRadius } from "../../../../app/designTokens";
 
 type HeroVisualProps = {
   label: string;
 };
+
+const HERO_IMAGE =
+  "https://images.unsplash.com/photo-1621905251918-48416bd8575a?auto=format&fit=crop&w=1200&q=85";
 
 export function HeroVisual({ label }: HeroVisualProps) {
   return (
@@ -12,48 +15,57 @@ export function HeroVisual({ label }: HeroVisualProps) {
       aria-label={label}
       sx={{
         position: "relative",
-        display: { xs: "none", md: "block" },
-        minHeight: { md: 340 },
+        minHeight: { xs: 230, sm: 300, md: 390 },
         borderRadius: matchiRadius.lg,
-        bgcolor: "primary.main",
         overflow: "hidden",
+        isolation: "isolate",
+        backgroundColor: "primary.dark",
+        backgroundImage: `linear-gradient(90deg, rgba(7, 24, 67, 0.04) 20%, rgba(7, 24, 67, 0.68) 100%), url("${HERO_IMAGE}")`,
+        backgroundPosition: "center",
+        backgroundSize: "cover",
+        boxShadow: "0 22px 55px rgba(15, 42, 100, 0.18)",
+        "&::after": {
+          content: '""',
+          position: "absolute",
+          inset: 0,
+          border: "1px solid",
+          borderColor: "rgba(255,255,255,0.28)",
+          borderRadius: "inherit",
+          pointerEvents: "none",
+        },
       }}
     >
-      <Box
+      <Stack
+        spacing={1}
         sx={{
           position: "absolute",
-          width: "58%",
-          height: "58%",
-          borderRadius: "50%",
-          bgcolor: "secondary.main",
-          insetInlineEnd: "-10%",
-          top: "-14%",
+          insetInlineStart: { xs: 2, sm: 3 },
+          bottom: { xs: 2, sm: 3 },
+          maxWidth: "min(78%, 300px)",
+          p: { xs: 1.5, sm: 2 },
+          borderRadius: 2,
+          color: "common.white",
+          backgroundColor: "rgba(9, 25, 65, 0.72)",
+          backdropFilter: "blur(10px)",
         }}
-      />
-      <Box
-        sx={{
-          position: "absolute",
-          width: 88,
-          height: 88,
-          borderRadius: "50%",
-          bgcolor: "background.paper",
-          opacity: 0.22,
-          insetInlineStart: "14%",
-          top: "22%",
-        }}
-      />
-      <Box
-        sx={{
-          position: "absolute",
-          width: "42%",
-          height: "36%",
-          borderRadius: matchiRadius.md,
-          bgcolor: "background.paper",
-          opacity: 0.18,
-          insetInlineStart: "12%",
-          bottom: "14%",
-        }}
-      />
+      >
+        <Chip
+          size="small"
+          label="خدمات مطمئن، نزدیک شما"
+          sx={{
+            alignSelf: "flex-start",
+            color: "common.white",
+            backgroundColor: "rgba(255,255,255,0.16)",
+            fontWeight: 700,
+          }}
+        />
+        <Typography variant="h6" component="p" sx={{ color: "inherit", lineHeight: 1.5 }}>
+          از یک تعمیر کوچک تا یک پروژه کامل
+        </Typography>
+        <Typography variant="body2" sx={{ color: "rgba(255,255,255,0.82)" }}>
+          متخصص مناسب را پیدا کنید و با خیال راحت تصمیم بگیرید.
+        </Typography>
+      </Stack>
     </Box>
   );
 }

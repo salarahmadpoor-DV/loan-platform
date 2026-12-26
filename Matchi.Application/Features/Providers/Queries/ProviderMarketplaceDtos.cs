@@ -14,7 +14,8 @@ public sealed record ProviderRequestInboxItemDto(
     string? CategorySummary,
     ProviderInboxLocationDto? Location,
     DateTime CreatedDate,
-    string Status);
+    string Status,
+    bool HasSubmittedProposal);
 
 public sealed record ProviderProposalDto(
     long Id,

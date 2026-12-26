@@ -196,10 +196,10 @@ export function CreateProposalForm({
     <Button
       type="submit"
       variant="contained"
-      size="large"
+      size="medium"
       disabled={locked}
       aria-live="polite"
-      sx={{ minHeight: 48, width: "100%" }}
+      sx={{ minHeight: 40, width: "100%" }}
     >
       {submitting ? t("provider.proposalCreate.submitting") : t("provider.proposalCreate.submit")}
     </Button>
@@ -232,7 +232,7 @@ export function CreateProposalForm({
         </Stack>
         <Divider />
         <PriceRow label={t("provider.proposalCreate.subtotal")} value={formatMoney(subtotal)} />
-        <TextField
+        <TextField size="small"
           label={t("provider.proposalCreate.deliveryFee")}
           value={values.deliveryFee}
           onChange={(event) => patch({ deliveryFee: event.target.value })}
@@ -248,7 +248,7 @@ export function CreateProposalForm({
           value={formatMoney(Number(values.totalPrice) || computedTotal)}
           emphasize
         />
-        <TextField
+        <TextField size="small"
           label={t("provider.proposalCreate.totalPrice")}
           value={values.totalPrice}
           onChange={(event) => patch({ totalPrice: event.target.value })}
@@ -283,7 +283,7 @@ export function CreateProposalForm({
   return (
     <Stack
       component="form"
-      spacing={2}
+      spacing={1.5}
       onSubmit={handleSubmit}
       noValidate
       aria-busy={submitting}
@@ -390,8 +390,8 @@ export function CreateProposalForm({
                       minWidth: 0,
                     }}
                   >
-                    <TextField
-                      label={t("provider.proposalCreate.quantity")}
+                    <TextField size="small"
+          label={t("provider.proposalCreate.quantity")}
                       value={item.quantity}
                       onChange={(event) => patchItem(index, { quantity: event.target.value })}
                       error={Boolean(shownErrors[`items.${index}.quantity`])}
@@ -401,8 +401,8 @@ export function CreateProposalForm({
                       fullWidth
                       inputProps={{ inputMode: "decimal" }}
                     />
-                    <TextField
-                      label={t("provider.proposalCreate.unitPrice")}
+                    <TextField size="small"
+          label={t("provider.proposalCreate.unitPrice")}
                       value={item.unitPrice}
                       onChange={(event) => patchItem(index, { unitPrice: event.target.value })}
                       error={Boolean(shownErrors[`items.${index}.unitPrice`])}
@@ -428,8 +428,8 @@ export function CreateProposalForm({
                       {t("provider.proposalCreate.itemTotalHint")}
                     </Typography>
                   </Box>
-                  <TextField
-                    label={t("provider.proposalCreate.itemDescription")}
+                  <TextField size="small"
+          label={t("provider.proposalCreate.itemDescription")}
                     value={item.description}
                     onChange={(event) =>
                       patchItem(index, { description: event.target.value.slice(0, 2000) })
@@ -482,8 +482,8 @@ export function CreateProposalForm({
                     helperText={shownErrors.expireAt}
                     disabled={locked}
                   />
-                  <TextField
-                    label={t("provider.proposalCreate.timeFrom")}
+                  <TextField size="small"
+          label={t("provider.proposalCreate.timeFrom")}
                     type="time"
                     value={values.proposedTimeFrom}
                     onChange={(event) => patch({ proposedTimeFrom: event.target.value })}
@@ -493,8 +493,8 @@ export function CreateProposalForm({
                     fullWidth
                     InputLabelProps={{ shrink: true }}
                   />
-                  <TextField
-                    label={t("provider.proposalCreate.timeTo")}
+                  <TextField size="small"
+          label={t("provider.proposalCreate.timeTo")}
                     type="time"
                     value={values.proposedTimeTo}
                     onChange={(event) => patch({ proposedTimeTo: event.target.value })}
@@ -511,8 +511,8 @@ export function CreateProposalForm({
             <AppCard>
               <Stack spacing={2}>
                 <Typography variant="subtitle1">{t("provider.proposalCreate.message")}</Typography>
-                <TextField
-                  label={t("provider.proposalCreate.message")}
+                <TextField size="small"
+          label={t("provider.proposalCreate.message")}
                   value={values.message}
                   onChange={(event) => patch({ message: event.target.value.slice(0, 2000) })}
                   fullWidth

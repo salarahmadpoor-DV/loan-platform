@@ -1,4 +1,7 @@
 import { Button, Stack, Typography } from "@mui/material";
+import EventOutlinedIcon from "@mui/icons-material/EventOutlined";
+import PlayArrowOutlinedIcon from "@mui/icons-material/PlayArrowOutlined";
+import TaskAltOutlinedIcon from "@mui/icons-material/TaskAltOutlined";
 import { formatDateTime } from "../../../customer/proposals/model/proposalDisplay";
 import { formatExecutionSchedule } from "../../../customer/deals/model/dealDisplay";
 import { ErrorAlert } from "../../../../shared/ui/ErrorAlert";
@@ -65,25 +68,34 @@ export function ProviderExecutionCard({ execution }: ProviderExecutionCardProps)
             {t("deal.execution.business", { id: execution.businessId })}
           </Typography>
         ) : null}
-        <Typography variant="body2">
-          {schedule
-            ? t("deal.execution.scheduled", { value: schedule })
-            : t("provider.executions.noSchedule")}
-        </Typography>
-        <Typography variant="body2">
-          {t("deal.execution.started", {
-            date: execution.startedAt
-              ? formatDateTime(execution.startedAt)
-              : t("common.notSpecified"),
-          })}
-        </Typography>
-        <Typography variant="body2">
-          {t("deal.execution.completed", {
-            date: execution.completedAt
-              ? formatDateTime(execution.completedAt)
-              : t("common.notSpecified"),
-          })}
-        </Typography>
+        <Stack direction="row" spacing={1} alignItems="center">
+          <EventOutlinedIcon fontSize="small" color="action" />
+          <Typography variant="body2">
+            {schedule
+              ? t("deal.execution.scheduled", { value: schedule })
+              : t("provider.executions.noSchedule")}
+          </Typography>
+        </Stack>
+        <Stack direction="row" spacing={1} alignItems="center">
+          <PlayArrowOutlinedIcon fontSize="small" color="action" />
+          <Typography variant="body2">
+            {t("deal.execution.started", {
+              date: execution.startedAt
+                ? formatDateTime(execution.startedAt)
+                : t("common.notSpecified"),
+            })}
+          </Typography>
+        </Stack>
+        <Stack direction="row" spacing={1} alignItems="center">
+          <TaskAltOutlinedIcon fontSize="small" color="action" />
+          <Typography variant="body2">
+            {t("deal.execution.completed", {
+              date: execution.completedAt
+                ? formatDateTime(execution.completedAt)
+                : t("common.notSpecified"),
+            })}
+          </Typography>
+        </Stack>
         {actionError ? <ErrorAlert error={actionError} /> : null}
         {status === "pending" ? (
           <Button

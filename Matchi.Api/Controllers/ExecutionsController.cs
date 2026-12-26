@@ -64,6 +64,17 @@ public class ExecutionsController : ControllerBase
         return Ok(new { executionId, status });
     }
 
+    [HttpPost("{executionId:long}/confirm")]
+    public async Task<IActionResult> ConfirmCompletion(
+        long executionId,
+        CancellationToken cancellationToken = default)
+    {
+        var status = await _mediator.Send(
+            new ConfirmServiceExecutionCommand(executionId),
+            cancellationToken);
+        return Ok(new { executionId, status });
+    }
+
     [HttpPost("{executionId:long}/cancel")]
     public async Task<IActionResult> Cancel(long executionId, CancellationToken cancellationToken = default)
     {

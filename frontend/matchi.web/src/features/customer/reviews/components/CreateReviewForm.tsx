@@ -37,7 +37,7 @@ export function CreateReviewForm({ dealId, targets, disabled }: CreateReviewForm
   return (
     <Stack
       component="form"
-      spacing={2}
+      spacing={1.5}
       onSubmit={(event) => {
         event.preventDefault();
         if (disabled || !selected) {
@@ -101,6 +101,7 @@ export function CreateReviewForm({ dealId, targets, disabled }: CreateReviewForm
       </Stack>
 
       <TextField
+        size="small"
         label={t("review.form.comment")}
         value={comment}
         onChange={(event) => {
@@ -119,7 +120,7 @@ export function CreateReviewForm({ dealId, targets, disabled }: CreateReviewForm
         type="submit"
         variant="contained"
         disabled={disabled || create.isPending || !selected}
-        sx={{ alignSelf: "flex-start" }}
+        sx={{ alignSelf: "flex-start", minHeight: 40 }}
       >
         {create.isPending ? t("review.form.submitting") : t("review.form.submit")}
       </Button>

@@ -6,6 +6,12 @@ public interface IProposalRepository
 {
     Task AddAsync(Proposal proposal, CancellationToken cancellationToken = default);
 
+    Task<bool> ExistsForRequestByPartyAsync(
+        long requestId,
+        long? providerId,
+        long? businessId,
+        CancellationToken cancellationToken = default);
+
     Task UpdateAsync(CancellationToken cancellationToken = default);
 
     Task<bool> IsRequestOwnedByUserAsync(

@@ -12,7 +12,7 @@ import { LoadingState } from "../../../../../shared/ui/LoadingState";
 import { PageHeader } from "../../../../../shared/ui/PageHeader";
 import { StatusChip } from "../../../../../shared/ui/StatusChip";
 import { useProviderRequestInbox } from "../../../requests/hooks/useProviderRequestInbox";
-import { inboxHeading, inboxLocationLines } from "../../../requests/model/inboxDisplay";
+import { inboxLocationLines } from "../../../requests/model/inboxDisplay";
 import type { ProviderRequestInboxItem } from "../../../requests/api/providerRequestTypes";
 import { CreateProposalForm } from "../components/CreateProposalForm";
 import { useCreateProviderProposal } from "../hooks/useCreateProviderProposal";

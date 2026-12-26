@@ -11,7 +11,8 @@ import { useDealExecutions } from "../../deals/hooks/useDealExecutions";
 import { useProposal } from "../../proposals/hooks/useProposal";
 import { useRequest } from "../../requests/hooks/useRequest";
 import { getReviewEligibility } from "../model/reviewEligibility";
-import { reviewTargetsFromDealParty } from "../model/reviewTargets";
+import { reviewTargetLabel } from "../model/reviewDisplay";
+import { reviewTargetsFromDealParty, targetKey } from "../model/reviewTargets";
 import { CreateReviewForm } from "./CreateReviewForm";
 import { ReviewEligibilityInfo } from "./ReviewEligibilityInfo";
 import { ReviewList } from "./ReviewList";
@@ -38,7 +39,7 @@ export function DealReviewSection({ deal }: DealReviewSectionProps) {
     (query) => query.data ?? [],
   );
   const targets = reviewTargetsFromDealParty(proposalQuery.data, assignments);
-  const listTarget = targets[0];
+
 
   const eligibility = getReviewEligibility({
     dealStatus: deal.status,
@@ -66,7 +67,18 @@ export function DealReviewSection({ deal }: DealReviewSectionProps) {
         <ReviewEligibilityInfo eligibility={eligibility} />
 
         <Typography variant="subtitle2">{t("review.list.title")}</Typography>
-        <ReviewList target={listTarget} />
+        {targets.length > 0 ? (
+          targets.map((target) => (
+            <Stack key={targetKey(target)} spacing={1}>
+              <Typography variant="body2" fontWeight={600}>
+                {reviewTargetLabel(target)}
+              </Typography>
+              <ReviewList target={target} />
+            </Stack>
+          ))
+        ) : (
+          <ReviewList target={undefined} />
+        )}
 
         {eligibility.canSubmit ? (
           <CreateReviewForm dealId={deal.id} targets={targets} disabled={false} />

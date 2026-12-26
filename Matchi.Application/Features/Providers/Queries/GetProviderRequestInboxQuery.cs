@@ -71,6 +71,8 @@ public sealed class GetProviderRequestInboxQueryHandler
         return new ProviderRequestInboxItemDto(
             request.Id,
             request.RequestType,
+            request.Title,
+            request.Description,
             serviceNames.Count == 0 ? null : string.Join(", ", serviceNames),
             categoryNames.Count == 0 ? null : string.Join(", ", categoryNames),
             locationDto,

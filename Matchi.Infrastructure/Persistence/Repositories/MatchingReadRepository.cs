@@ -197,6 +197,7 @@ public sealed class MatchingReadRepository : IMatchingReadRepository
                                     && product.ProductCategoryId == catalog.CategoryId))))));
 
         return await eligible
+            .Include(request => request.Proposals)
             .Include(request => request.Services)
                 .ThenInclude(service => service.Service)
                     .ThenInclude(service => service!.Category)

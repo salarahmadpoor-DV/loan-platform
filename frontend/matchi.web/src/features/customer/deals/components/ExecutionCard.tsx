@@ -1,4 +1,5 @@
 import { Button, Stack, Typography } from "@mui/material";
+import CheckCircleOutlineIcon from "@mui/icons-material/CheckCircleOutline";
 import { t } from "../../../../shared/i18n";
 import { AppCard } from "../../../../shared/ui/AppCard";
 import { EmptyState } from "../../../../shared/ui/EmptyState";
@@ -8,14 +9,18 @@ import { formatDateTime } from "../../proposals/model/proposalDisplay";
 import type { ServiceExecution } from "../api/dealTypes";
 import { useExecutionAssignments } from "../hooks/useExecutionAssignments";
 import { formatExecutionSchedule } from "../model/dealDisplay";
+import { useConfirmExecutionCompletion } from "../hooks/useConfirmExecutionCompletion";
+import { ErrorAlert } from "../../../../shared/ui/ErrorAlert";
 import { ExecutionAssignmentInfo } from "./ExecutionAssignmentInfo";
 import { ExecutionStatusChip } from "./ExecutionStatusChip";
 
 type ExecutionCardProps = {
+  dealId: number;
   execution: ServiceExecution;
 };
 
-export function ExecutionCard({ execution }: ExecutionCardProps) {
+export function ExecutionCard({ dealId, execution }: ExecutionCardProps) {
+  const confirm = useConfirmExecutionCompletion(dealId);
   const assignmentsQuery = useExecutionAssignments(execution.id);
   const schedule = formatExecutionSchedule([
     execution.scheduledDate,
@@ -62,6 +67,25 @@ export function ExecutionCard({ execution }: ExecutionCardProps) {
               : t("common.notSpecified"),
           })}
         </Typography>
+        {execution.status.toLowerCase() === "awaitingcustomerconfirmation" ? (
+          <Stack spacing={1} alignItems="flex-start">
+            <Typography variant="body2" color="warning.main">
+              {t("deal.execution.awaitingCustomerConfirmation")}
+            </Typography>
+            {confirm.isError ? <ErrorAlert error={confirm.error} /> : null}
+            <Button
+              variant="contained"
+              size="small"
+              startIcon={<CheckCircleOutlineIcon />}
+              disabled={confirm.isPending}
+              onClick={() => confirm.mutate(execution.id)}
+            >
+              {confirm.isPending
+                ? t("deal.execution.confirming")
+                : t("deal.execution.confirm")}
+            </Button>
+          </Stack>
+        ) : null}
         <Typography variant="caption" color="text.secondary">
           {t("deal.execution.created", { date: formatDateTime(execution.createDate) })}
         </Typography>

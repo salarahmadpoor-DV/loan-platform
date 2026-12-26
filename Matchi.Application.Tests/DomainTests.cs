@@ -74,7 +74,7 @@ public sealed class ServiceExecutionDomainTests
     }
 
     [Fact]
-    public void Cancel_RejectsRepeatedCancellation_AndAllowsCancellationBeforeCustomerConfirmation()
+    public void Cancel_RejectsAwaitingConfirmationAndRepeatedCancellation()
     {
         var pending = ServiceExecution.Create(1, null);
         pending.Cancel();
@@ -84,8 +84,8 @@ public sealed class ServiceExecutionDomainTests
         var awaitingConfirmation = ServiceExecution.Create(2, null);
         awaitingConfirmation.Start();
         awaitingConfirmation.ReportCompletion();
-        awaitingConfirmation.Cancel();
-        Assert.Equal("Cancelled", awaitingConfirmation.Status);
+        Assert.Throws<InvalidOperationException>(() => awaitingConfirmation.Cancel());
+        Assert.Equal("AwaitingCustomerConfirmation", awaitingConfirmation.Status);
     }
 }
 

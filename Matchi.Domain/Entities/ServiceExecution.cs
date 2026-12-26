@@ -132,7 +132,8 @@ public class ServiceExecution : TimestampedEntity
 
     public void Cancel()
     {
-        if (string.Equals(Status, "Completed", StringComparison.Ordinal)
+        if (string.Equals(Status, "AwaitingCustomerConfirmation", StringComparison.Ordinal)
+            || string.Equals(Status, "Completed", StringComparison.Ordinal)
             || string.Equals(Status, "Cancelled", StringComparison.Ordinal))
             throw new InvalidOperationException("A completed or cancelled execution cannot be cancelled.");
 

@@ -61,3 +61,47 @@ public sealed class CompleteServiceExecutionCommandHandler : IRequestHandler<Com
         return execution.Status;
     }
 }
+
+
+public sealed record ConfirmServiceExecutionCommand(long ExecutionId) : IRequest<string>;
+
+public sealed class ConfirmServiceExecutionCommandHandler
+    : IRequestHandler<ConfirmServiceExecutionCommand, string>
+{
+    private readonly ICurrentUserService _currentUserService;
+    private readonly IServiceExecutionRepository _executions;
+
+    public ConfirmServiceExecutionCommandHandler(
+        ICurrentUserService currentUserService,
+        IServiceExecutionRepository executions)
+    {
+        _currentUserService = currentUserService;
+        _executions = executions;
+    }
+
+    public async Task<string> Handle(
+        ConfirmServiceExecutionCommand command,
+        CancellationToken cancellationToken)
+    {
+        var userId = Actor.RequireUserId(_currentUserService);
+        var execution = await _executions.GetTrackedForCustomerAsync(
+            command.ExecutionId,
+            userId,
+            cancellationToken);
+
+        if (execution is null)
+            throw new KeyNotFoundException("Execution was not found.");
+
+        try
+        {
+            execution.ConfirmCompletion();
+        }
+        catch (InvalidOperationException ex)
+        {
+            throw new ValidationException(new[] { new ValidationFailure("executionId", ex.Message) });
+        }
+
+        await _executions.SaveChangesAsync(cancellationToken);
+        return execution.Status;
+    }
+}

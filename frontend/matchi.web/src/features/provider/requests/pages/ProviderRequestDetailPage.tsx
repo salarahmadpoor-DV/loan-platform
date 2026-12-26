@@ -13,7 +13,7 @@ import { requestKindLabel } from "../../../customer/requests/api/requestTypes";
 import { RequestStatusChip } from "../../../customer/requests/components/RequestStatusChip";
 import { isRequestOpen } from "../../../customer/requests/model/requestPresentation";
 import { useProviderInboxItem } from "../hooks/useProviderInboxItem";
-import { inboxHeading, inboxLocationLines } from "../model/inboxDisplay";
+import { inboxLocationLines } from "../model/inboxDisplay";
 import type { ProviderRequestInboxItem } from "../api/providerRequestTypes";
 
 function parseRequestId(raw: string | undefined): number | undefined {

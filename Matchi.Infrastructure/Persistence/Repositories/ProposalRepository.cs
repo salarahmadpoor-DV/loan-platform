@@ -19,6 +19,20 @@ public sealed class ProposalRepository : IProposalRepository
         await _context.SaveChangesAsync(cancellationToken);
     }
 
+    public Task<bool> ExistsForRequestByPartyAsync(
+        long requestId,
+        long? providerId,
+        long? businessId,
+        CancellationToken cancellationToken = default)
+    {
+        return _context.Proposals.AnyAsync(
+            proposal => proposal.RequestId == requestId
+                        && !proposal.IsDeleted
+                        && proposal.ProviderId == providerId
+                        && proposal.BusinessId == businessId,
+            cancellationToken);
+    }
+
     public Task UpdateAsync(CancellationToken cancellationToken = default)
     {
         return _context.SaveChangesAsync(cancellationToken);

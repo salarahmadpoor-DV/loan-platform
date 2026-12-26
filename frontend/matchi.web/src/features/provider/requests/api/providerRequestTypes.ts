@@ -15,4 +15,5 @@ export type ProviderRequestInboxItem = {
   location: ProviderInboxLocation | null;
   createdDate: string;
   status: string;
+  hasSubmittedProposal: boolean;
 };

@@ -104,6 +104,15 @@ function ProviderRequestDetailBody({ item }: { item: ProviderRequestInboxItem })
 
       <AppCard>
         <Typography variant="subtitle2" color="text.secondary">
+          {t("request.detail.description")}
+        </Typography>
+        <Typography variant="body2" sx={{ mt: 1, whiteSpace: "pre-wrap" }}>
+          {item.description?.trim() || t("request.detail.noDescription")}
+        </Typography>
+      </AppCard>
+
+      <AppCard>
+        <Typography variant="subtitle2" color="text.secondary">
           {t("provider.requests.serviceHeading")}
         </Typography>
         <Typography variant="body2" sx={{ mt: 1 }}>

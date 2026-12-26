@@ -34,10 +34,10 @@ public sealed class GetProviderRequestInboxQueryHandler
             provider.Id,
             cancellationToken);
 
-        return requests.Select(ToInboxItem).ToList();
+        return requests.Select(request => ToInboxItem(request, provider.Id)).ToList();
     }
 
-    internal static ProviderRequestInboxItemDto ToInboxItem(Request request)
+    internal static ProviderRequestInboxItemDto ToInboxItem(Request request, long providerId)
     {
         var services = request.Services.Where(s => !s.IsDeleted).OrderBy(s => s.DisplayOrder).ThenBy(s => s.Id).ToList();
         var products = request.Products.Where(p => !p.IsDeleted).OrderBy(p => p.DisplayOrder).ThenBy(p => p.Id).ToList();
@@ -77,6 +77,7 @@ public sealed class GetProviderRequestInboxQueryHandler
             categoryNames.Count == 0 ? null : string.Join(", ", categoryNames),
             locationDto,
             request.CreateDate,
-            request.Status);
+            request.Status,
+            request.Proposals.Any(proposal => proposal.ProviderId == providerId && !proposal.IsDeleted));
     }
 }

@@ -11,7 +11,7 @@ import { PageHeader } from "../../../../shared/ui/PageHeader";
 import { ResponsiveCardGrid } from "../../../../shared/ui/ResponsiveCardGrid";
 import { RequestContextCard } from "../../requests/components/RequestContextCard";
 import { useRequest } from "../../requests/hooks/useRequest";
-import { isRequestCancelled, isRequestOpen } from "../../requests/model/requestPresentation";
+import { isRequestCancelled } from "../../requests/model/requestPresentation";
 import { useRequestProposals } from "../../proposals/hooks/useRequestProposals";
 import { MatchCard } from "../components/MatchCard";
 import { MatchCardSkeletonGrid } from "../components/MatchCardSkeletonGrid";

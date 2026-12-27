@@ -171,6 +171,8 @@ export function CreateProviderProposalPage() {
         <Stack sx={{ mt: 2 }}>
           <CreateProposalForm
             requestType={inboxItem?.requestType}
+            requestTitle={inboxItem?.title}
+            requestDescription={inboxItem?.description}
             services={services.data ?? []}
             products={products.data ?? []}
             servicesLoading={services.isPending}

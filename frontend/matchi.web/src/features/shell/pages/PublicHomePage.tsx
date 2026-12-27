@@ -85,53 +85,94 @@ export function PublicHomePage() {
         component="section"
         aria-labelledby="home-hero-heading"
         sx={{
-          position: "relative",
-          minHeight: { xs: 520, md: 500 },
-          display: "flex",
-          alignItems: "center",
+          width: "100%",
           overflow: "hidden",
-          backgroundColor: "#F5F7FC",
-          backgroundImage: `linear-gradient(270deg, rgba(248,250,255,0.98) 0%, rgba(248,250,255,0.94) 34%, rgba(248,250,255,0.50) 53%, rgba(248,250,255,0.02) 76%), url("/images/matchi-hero-photo.webp")`,
-          backgroundPosition: "center",
-          backgroundSize: "cover",
           borderBottom: 1,
           borderColor: "divider",
-          py: { xs: 5, md: 7 },
+          backgroundColor: "#F7F8FD",
         }}
       >
-        <Container maxWidth="lg" sx={{ position: "relative", zIndex: 1, width: "100%" }}>
-          <Stack
-            spacing={{ xs: 2, md: 2.5 }}
+        <Box
+          sx={{
+            display: "grid",
+            direction: "ltr",
+            gridTemplateColumns: { xs: "1fr", md: "55% 45%" },
+            minHeight: { xs: "auto", md: 365, lg: 390 },
+            maxHeight: { md: 430 },
+          }}
+        >
+          <Box
+            aria-hidden="true"
             sx={{
-              width: { xs: "100%", md: "52%" },
-              maxWidth: 650,
-              ml: "auto",
-              textAlign: "right",
+              minWidth: 0,
+              minHeight: { xs: 230, sm: 290, md: 365 },
+              backgroundColor: "#E8EAF0",
+              backgroundImage: 'url("/images/matchi-hero-photo.webp")',
+              backgroundSize: "cover",
+              backgroundPosition: "center center",
+              order: { xs: 1, md: 0 },
+            }}
+          />
+          <Stack
+            dir="rtl"
+            spacing={{ xs: 1.5, md: 2 }}
+            sx={{
+              minWidth: 0,
+              justifyContent: "center",
               alignItems: "stretch",
+              textAlign: "right",
+              px: { xs: 2.5, sm: 4, md: 4, lg: 6 },
+              py: { xs: 3, md: 3.5 },
+              order: { xs: 2, md: 1 },
+              background: "linear-gradient(135deg, #FBFCFF 0%, #F0F2FF 100%)",
             }}
           >
+            <Stack direction="row" spacing={1} alignItems="center" justifyContent="flex-start">
+              <Typography
+                component="span"
+                sx={{
+                  fontSize: { xs: 36, md: 48 },
+                  lineHeight: 1,
+                  fontWeight: 900,
+                  color: "#F28A00",
+                  letterSpacing: "-0.08em",
+                }}
+              >
+                M
+              </Typography>
+              <Typography
+                component="span"
+                sx={{
+                  fontSize: { xs: 30, md: 42 },
+                  lineHeight: 1,
+                  fontWeight: 800,
+                  color: "#101A55",
+                  letterSpacing: "-0.04em",
+                }}
+              >
+                Matchi
+              </Typography>
+            </Stack>
             <Typography
-              variant="overline"
-              color="primary.main"
+              id="home-hero-heading"
+              variant="h1"
+              component="h1"
               sx={{
-                display: "inline-flex",
-                alignSelf: "flex-start",
-                px: 1.5,
-                py: 0.75,
-                borderRadius: 99,
-                bgcolor: "rgba(37,99,235,0.08)",
-                letterSpacing: 0,
+                color: "#11194F",
+                fontSize: { xs: "1.65rem", sm: "2rem", md: "2.15rem", lg: "2.45rem" },
+                lineHeight: 1.45,
+                fontWeight: 800,
               }}
             >
-              {t("public.hero.eyebrow")}
-            </Typography>
-            <Typography id="home-hero-heading" variant="h1" component="h1">
               {t("public.hero.headline")}
             </Typography>
             <Typography
               variant="body1"
-              color="text.secondary"
-              sx={{ maxWidth: 560, fontSize: { xs: "1rem", md: "1.075rem" }, lineHeight: 1.9 }}
+              sx={{
+                color: "#343B67",
+                fontSize: { xs: "0.95rem", md: "1.05rem" },
+                lineHeight: 1.9,
+              }}
             >
               {t("public.hero.subhead")}
             </Typography>
@@ -156,35 +197,21 @@ export function PublicHomePage() {
                   type="submit"
                   variant="contained"
                   size="large"
-                  sx={{ width: { xs: "100%", sm: "auto" }, minWidth: { sm: 148 } }}
+                  sx={{
+                    width: { xs: "100%", sm: "auto" },
+                    minWidth: { sm: 120 },
+                    borderRadius: 999,
+                    px: 3,
+                    backgroundColor: "#173DA8",
+                    "&:hover": { backgroundColor: "#102F88" },
+                  }}
                 >
                   {t("public.hero.findService")}
                 </Button>
               }
             />
-            <Typography variant="body2" color="text.secondary">
-              {t("public.hero.trustLine")}
-            </Typography>
-            <Stack direction={{ xs: "column", sm: "row" }} spacing={1.5} sx={{ pt: 0.5 }}>
-              <Button
-                variant="outlined"
-                size="large"
-                onClick={() => goFind()}
-                sx={{ width: { xs: "100%", sm: "auto" } }}
-              >
-                {t("public.hero.requestService")}
-              </Button>
-              <Button
-                variant="outlined"
-                size="large"
-                onClick={goJoin}
-                sx={{ width: { xs: "100%", sm: "auto" } }}
-              >
-                {t("public.hero.becomeProfessional")}
-              </Button>
-            </Stack>
           </Stack>
-        </Container>
+        </Box>
       </Box>
 
       <Container maxWidth="lg" sx={{ py: { xs: 5, md: 8 }, px: { xs: 2, sm: 3 } }}>

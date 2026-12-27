@@ -47,7 +47,7 @@ export function RequestContextCard({ request, action }: RequestContextCardProps)
           </Typography>
         ) : null}
         <Typography variant="caption" color="text.secondary">
-          {t("request.card.created", { date: formatRequestDate(request.createDate) })
+          {t("request.card.created", { date: formatRequestDate(request.createDate) })}
           {" · "}
           {t("request.card.counts", {
             services: request.services.length,

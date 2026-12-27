@@ -5,8 +5,7 @@ type HeroVisualProps = {
   label: string;
 };
 
-const HERO_IMAGE =
-  "https://images.unsplash.com/photo-1621905251918-48416bd8575a?auto=format&fit=crop&w=1200&q=85";
+const HERO_IMAGE = "/images/matchi-hero-photo.webp";
 
 export function HeroVisual({ label }: HeroVisualProps) {
   return (
@@ -20,7 +19,7 @@ export function HeroVisual({ label }: HeroVisualProps) {
         overflow: "hidden",
         isolation: "isolate",
         backgroundColor: "primary.dark",
-        backgroundImage: `linear-gradient(90deg, rgba(7, 24, 67, 0.04) 20%, rgba(7, 24, 67, 0.68) 100%), url("${HERO_IMAGE}")`,
+        backgroundImage: `linear-gradient(90deg, rgba(7, 24, 67, 0.02) 15%, rgba(7, 24, 67, 0.52) 100%), url("${HERO_IMAGE}")`,
         backgroundPosition: "center",
         backgroundSize: "cover",
         boxShadow: "0 22px 55px rgba(15, 42, 100, 0.18)",

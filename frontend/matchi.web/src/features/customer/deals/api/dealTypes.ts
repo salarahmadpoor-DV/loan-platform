@@ -3,6 +3,7 @@ export type DealSummary = {
   id: number;
   requestId: number;
   proposalId: number;
+  requestTitle: string;
   status: string;
   totalPrice: number;
   acceptedAt: string;

@@ -86,26 +86,36 @@ export function PublicHomePage() {
         aria-labelledby="home-hero-heading"
         sx={{
           width: "100%",
-          overflow: "hidden",
-          borderBottom: 1,
-          borderColor: "divider",
-          backgroundColor: "#F7F8FD",
+          maxWidth: 1440,
+          mx: "auto",
+          my: { xs: 2, md: 3 },
+          px: { xs: 1.5, sm: 2.5, md: 3 },
         }}
       >
+        <Box
+          sx={{
+            overflow: "hidden",
+            borderRadius: { xs: 3, md: 5 },
+            border: "1px solid",
+            borderColor: "#E3E7F4",
+            boxShadow: "0 12px 34px rgba(24, 39, 90, 0.10)",
+            backgroundColor: "#F7F8FD",
+          }}
+        >
         <Box
           sx={{
             display: "grid",
             direction: "ltr",
             gridTemplateColumns: { xs: "1fr", md: "55% 45%" },
-            minHeight: { xs: "auto", md: 365, lg: 390 },
-            maxHeight: { md: 430 },
+            minHeight: { xs: "auto", md: 300, lg: 320 },
+            height: { md: 320, lg: 340 },
           }}
         >
           <Box
             aria-hidden="true"
             sx={{
               minWidth: 0,
-              minHeight: { xs: 230, sm: 290, md: 365 },
+              minHeight: { xs: 205, sm: 245, md: 320 },
               backgroundColor: "#E8EAF0",
               backgroundImage: 'url("/images/matchi-hero-photo.webp")',
               backgroundSize: "cover",
@@ -122,9 +132,9 @@ export function PublicHomePage() {
               alignItems: "stretch",
               textAlign: "right",
               px: { xs: 2.5, sm: 4, md: 4, lg: 6 },
-              py: { xs: 3, md: 3.5 },
+              py: { xs: 2.5, md: 2.5 },
               order: { xs: 2, md: 1 },
-              background: "linear-gradient(135deg, #FBFCFF 0%, #F0F2FF 100%)",
+              background: "linear-gradient(135deg, #FFFFFF 0%, #EEF1FF 100%)",
             }}
           >
             <Stack direction="row" spacing={1} alignItems="center" justifyContent="flex-start">
@@ -211,6 +221,7 @@ export function PublicHomePage() {
               }
             />
           </Stack>
+        </Box>
         </Box>
       </Box>
 

@@ -16,8 +16,10 @@ export function DealSummary({ deal }: DealSummaryProps) {
       <Stack direction="row" spacing={1} sx={{ flexWrap: "wrap" }} useFlexGap>
         <DealStatusChip status={deal.status} />
       </Stack>
-      <Typography variant="h6">{t("deal.requestRef", { id: deal.requestId })}</Typography>
-      <Typography variant="body2">{t("deal.proposalRef", { id: deal.proposalId })}</Typography>
+      <Typography variant="h6">{deal.requestTitle}</Typography>
+      <Typography variant="body2" color="text.secondary">{t("deal.orderCode", { id: deal.id })}</Typography>
+      <Typography variant="body2" color="text.secondary">{t("deal.requestRef", { id: deal.requestId })}</Typography>
+      <Typography variant="body2" color="text.secondary">{t("deal.proposalRef", { id: deal.proposalId })}</Typography>
       <Typography variant="body2">
         {t("deal.price")}: {formatMoney(deal.totalPrice)}
       </Typography>

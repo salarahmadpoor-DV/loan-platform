@@ -36,6 +36,8 @@ public sealed record ProviderDealDto(
 public sealed record ProviderExecutionDto(
     long Id,
     long DealId,
+    long RequestId,
+    string RequestTitle,
     long? BusinessId,
     string Status,
     DateOnly? ScheduledDate,

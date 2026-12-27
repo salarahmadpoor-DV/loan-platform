@@ -91,26 +91,51 @@ export function PublicHomePage() {
             `linear-gradient(165deg, ${theme.palette.primary.main}1F 0%, ${theme.palette.background.default} 46%)`,
           borderBottom: 1,
           borderColor: "divider",
-          py: { xs: 4, md: 8 },
+          py: { xs: 5, md: 10 },
+          position: "relative",
+          overflow: "hidden",
+          "&::before": {
+            content: '""',
+            position: "absolute",
+            width: { xs: 220, md: 420 },
+            height: { xs: 220, md: 420 },
+            borderRadius: "50%",
+            insetInlineEnd: { xs: -110, md: -180 },
+            top: { xs: -120, md: -210 },
+            background: "radial-gradient(circle, rgba(37,99,235,0.12), transparent 68%)",
+            pointerEvents: "none",
+          },
         }}
       >
-        <Container maxWidth="lg">
+        <Container maxWidth="lg" sx={{ position: "relative", zIndex: 1 }}>
           <Box
             sx={{
               display: "grid",
-              gap: { xs: 4, md: 6 },
-              gridTemplateColumns: { xs: "1fr", md: "minmax(0, 1.15fr) minmax(0, 0.85fr)" },
+              gap: { xs: 4, md: 7 },
+              gridTemplateColumns: { xs: "1fr", md: "minmax(0, 1.1fr) minmax(0, 0.9fr)" },
               alignItems: "center",
             }}
           >
-            <Stack spacing={2.5}>
-              <Typography variant="overline" color="primary.main">
+            <Stack spacing={2.5} sx={{ maxWidth: 650 }}>
+              <Typography
+                variant="overline"
+                color="primary.main"
+                sx={{
+                  display: "inline-flex",
+                  alignSelf: "flex-start",
+                  px: 1.5,
+                  py: 0.75,
+                  borderRadius: 99,
+                  bgcolor: "rgba(37,99,235,0.08)",
+                  letterSpacing: 0,
+                }}
+              >
                 {t("public.hero.eyebrow")}
               </Typography>
               <Typography id="home-hero-heading" variant="h1" component="h1">
                 {t("public.hero.headline")}
               </Typography>
-              <Typography variant="body1" color="text.secondary" sx={{ maxWidth: 560 }}>
+              <Typography variant="body1" color="text.secondary" sx={{ maxWidth: 560, fontSize: { xs: "1rem", md: "1.075rem" }, lineHeight: 1.9 }}>
                 {t("public.hero.subhead")}
               </Typography>
               <SearchBar

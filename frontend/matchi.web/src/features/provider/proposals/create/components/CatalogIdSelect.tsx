@@ -4,6 +4,7 @@ import { t } from "../../../../../shared/i18n";
 type CatalogOption = {
   id: number;
   label: string;
+  disabled?: boolean;
 };
 
 type CatalogIdSelectProps = {
@@ -56,6 +57,7 @@ export function CatalogIdSelect({
       value={selected}
       disabled={disabled}
       getOptionLabel={(option) => option.label}
+      getOptionDisabled={(option) => Boolean(option.disabled)}
       isOptionEqualToValue={(option, optionValue) => option.id === optionValue.id}
       onChange={(_event, next) => onChange(next ? String(next.id) : "")}
       renderInput={(params) => (

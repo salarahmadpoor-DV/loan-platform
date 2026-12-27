@@ -47,7 +47,7 @@ test("desktop homepage does not show the mobile drawer", async ({ page }) => {
   await page.setViewportSize({ width: 1365, height: 900 });
   await page.goto("/");
   await expect(page.locator(".MuiDrawer-paper:visible")).toHaveCount(0);
-  await expect(page.locator('nav[aria-label]')).toBeVisible();
+  await expect(page.getByRole("navigation").first()).toBeVisible();
 });
 
 
@@ -64,31 +64,34 @@ test.describe("mobile authenticated workspace navigation", () => {
       };
       const encoded = btoa(JSON.stringify(payload))
         .replace(/=/g, "")
-        .replace(/\\+/g, "-")
-        .replace(/\\//g, "_");
+        .replace(/\+/g, "-")
+        .replace(/\//g, "_")
+        .replace(/=+$/g, "");
       localStorage.setItem("matchi.accessToken", `e30.${encoded}.e2e-test-signature`);
       localStorage.setItem("matchi.locale", "fa-IR");
     });
 
-    // Keep this test isolated from the backend. The workspace response is the
-    // only API data needed to render the authenticated shell and its drawer.
-    await page.route("**/api/**", (route) =>
-      route.fulfill({ status: 200, contentType: "application/json", body: "{}" }),
-    );
-    await page.route("**/api/users/me/workspace", (route) =>
-      route.fulfill({
-        status: 200,
-        contentType: "application/json",
-        body: JSON.stringify({
-          availableWorkspaces: ["provider"],
-          preferredWorkspace: "provider",
-          lastWorkspace: "provider",
-          resolvedWorkspace: "provider",
-        }),
-      }),
-    );
+    // Keep this test isolated from the backend. Return workspace state for the
+    // one endpoint the authenticated shell needs; stub other API calls.
+    await page.route("**/api/**", (route) => {
+      const pathname = new URL(route.request().url()).pathname;
+      if (pathname === "/api/users/me/workspace") {
+        return route.fulfill({
+          status: 200,
+          contentType: "application/json",
+          body: JSON.stringify({
+            availableWorkspaces: ["provider"],
+            preferredWorkspace: "provider",
+            lastWorkspace: "provider",
+            resolvedWorkspace: "provider",
+          }),
+        });
+      }
+      return route.fulfill({ status: 200, contentType: "application/json", body: "{}" });
+    });
 
     await page.goto("/provider/dashboard");
+    await expect(page).toHaveURL(/\/provider\/dashboard\/?$/);
     const menuButton = page.locator('button[aria-controls="workspace-nav"]');
     await expect(menuButton).toBeVisible();
     await menuButton.click();

@@ -50,7 +50,6 @@ test("desktop homepage does not show the mobile drawer", async ({ page }) => {
   await expect(page.getByRole("navigation").first()).toBeVisible();
 });
 
-
 test.describe("mobile authenticated workspace navigation", () => {
   test.use({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
 
@@ -71,24 +70,35 @@ test.describe("mobile authenticated workspace navigation", () => {
       localStorage.setItem("matchi.locale", "fa-IR");
     });
 
-    // Keep this test isolated from the backend. Return workspace state for the
-    // one endpoint the authenticated shell needs; stub other API calls.
-    await page.route("**/api/**", (route) => {
-      const pathname = new URL(route.request().url()).pathname;
-      if (pathname === "/api/users/me/workspace") {
-        return route.fulfill({
+    // Match only backend API paths. Source modules may also contain "/api/"
+    // in their path (for example /src/shared/api/httpClient.ts).
+    await page.route(
+      (url) => url.pathname.startsWith("/api/"),
+      async (route) => {
+        const pathname = new URL(route.request().url()).pathname;
+
+        if (pathname === "/api/users/me/workspace") {
+          await route.fulfill({
+            status: 200,
+            contentType: "application/json",
+            body: JSON.stringify({
+              availableWorkspaces: ["provider"],
+              preferredWorkspace: "provider",
+              lastWorkspace: "provider",
+              resolvedWorkspace: "provider",
+            }),
+          });
+
+          return;
+        }
+
+        await route.fulfill({
           status: 200,
           contentType: "application/json",
-          body: JSON.stringify({
-            availableWorkspaces: ["provider"],
-            preferredWorkspace: "provider",
-            lastWorkspace: "provider",
-            resolvedWorkspace: "provider",
-          }),
+          body: "{}",
         });
       }
-      return route.fulfill({ status: 200, contentType: "application/json", body: "{}" });
-    });
+    );
 
     await page.goto("/provider/dashboard");
     await expect(page).toHaveURL(/\/provider\/dashboard\/?$/);

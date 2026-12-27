@@ -2,6 +2,8 @@
 export type ProviderExecution = {
   id: number;
   dealId: number;
+  requestId: number;
+  requestTitle: string;
   businessId: number | null;
   status: string;
   scheduledDate: string | null;

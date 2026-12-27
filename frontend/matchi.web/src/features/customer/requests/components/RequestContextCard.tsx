@@ -23,12 +23,15 @@ export function RequestContextCard({ request, action }: RequestContextCardProps)
   return (
     <AppCard>
       <Stack spacing={1}>
-        <Stack direction="row" spacing={1} sx={{ flexWrap: "wrap" }} useFlexGap>
-          <StatusChip label={requestKindLabel(request.requestType)} tone="info" />
-          <RequestStatusChip status={request.status} />
-          <Typography variant="caption" color="text.secondary" sx={{ alignSelf: "center" }}>
-            {t("request.card.id", { id: request.id })}
-          </Typography>
+        <Stack direction="row" justifyContent="space-between" alignItems="center" spacing={1} flexWrap="wrap" useFlexGap>
+          <Stack direction="row" spacing={1} sx={{ flexWrap: "wrap" }} useFlexGap alignItems="center">
+            <StatusChip label={requestKindLabel(request.requestType)} tone="info" />
+            <RequestStatusChip status={request.status} />
+            <Typography variant="caption" color="text.secondary">
+              {t("request.card.id", { id: request.id })}
+            </Typography>
+          </Stack>
+          {action}
         </Stack>
         <Typography variant="subtitle1" fontWeight={700}>
           {request.title}
@@ -43,7 +46,6 @@ export function RequestContextCard({ request, action }: RequestContextCardProps)
             {place}
           </Typography>
         ) : null}
-        {action ? <Stack direction="row" sx={{ pt: 0.5 }}>{action}</Stack> : null}
         <Typography variant="caption" color="text.secondary">
           {t("request.card.created", { date: formatRequestDate(request.createDate) })
           {" · "}

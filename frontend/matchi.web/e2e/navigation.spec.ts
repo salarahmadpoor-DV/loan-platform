@@ -48,3 +48,61 @@ test("desktop homepage does not show the mobile drawer", async ({ page }) => {
   await expect(page.locator(".MuiDrawer-paper:visible")).toHaveCount(0);
   await expect(page.locator('nav[aria-label]')).toBeVisible();
 });
+
+
+test.describe("mobile authenticated workspace navigation", () => {
+  test.use({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+
+  test("opens the provider workspace drawer on the right edge", async ({ page }) => {
+    await page.addInitScript(() => {
+      const payload = {
+        sub: "1",
+        mobile: "09120000000",
+        roles: ["PROVIDER"],
+        exp: 4102444800,
+      };
+      const encoded = btoa(JSON.stringify(payload))
+        .replace(/=/g, "")
+        .replace(/\\+/g, "-")
+        .replace(/\\//g, "_");
+      localStorage.setItem("matchi.accessToken", `e30.${encoded}.e2e-test-signature`);
+      localStorage.setItem("matchi.locale", "fa-IR");
+    });
+
+    // Keep this test isolated from the backend. The workspace response is the
+    // only API data needed to render the authenticated shell and its drawer.
+    await page.route("**/api/**", (route) =>
+      route.fulfill({ status: 200, contentType: "application/json", body: "{}" }),
+    );
+    await page.route("**/api/users/me/workspace", (route) =>
+      route.fulfill({
+        status: 200,
+        contentType: "application/json",
+        body: JSON.stringify({
+          availableWorkspaces: ["provider"],
+          preferredWorkspace: "provider",
+          lastWorkspace: "provider",
+          resolvedWorkspace: "provider",
+        }),
+      }),
+    );
+
+    await page.goto("/provider/dashboard");
+    const menuButton = page.locator('button[aria-controls="workspace-nav"]');
+    await expect(menuButton).toBeVisible();
+    await menuButton.click();
+
+    const drawer = page.locator(".MuiDrawer-paper").last();
+    await expect(drawer).toBeVisible();
+    await expect(page.locator("#workspace-nav")).toBeVisible();
+
+    const viewportWidth = page.viewportSize()!.width;
+    await expect.poll(async () => {
+      const bounds = await drawer.boundingBox();
+      return bounds ? bounds.x + bounds.width : 0;
+    }).toBeGreaterThanOrEqual(viewportWidth - 2);
+
+    await page.keyboard.press("Escape");
+    await expect(drawer).toBeHidden();
+  });
+});

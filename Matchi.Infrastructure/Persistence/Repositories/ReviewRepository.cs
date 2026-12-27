@@ -92,6 +92,7 @@ public sealed class ReviewRepository : IReviewRepository
 
     private static bool IsDuplicateReview(DbUpdateException exception)
     {
-        return SqlServerUpdateConflicts.IsUniqueIndex(exception, "UX_Reviews_Deal_Customer");
+        return SqlServerUpdateConflicts.IsUniqueIndex(exception, "UX_Reviews_Deal_Customer_Business")
+            || SqlServerUpdateConflicts.IsUniqueIndex(exception, "UX_Reviews_Deal_Customer_Provider");
     }
 }

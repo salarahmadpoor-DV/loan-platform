@@ -13,7 +13,7 @@ import { PriceSummary } from "../../../../shared/ui/PriceSummary";
 import { StatusChip } from "../../../../shared/ui/StatusChip";
 import { requestKindLabel } from "../../requests/api/requestTypes";
 import { useRequest } from "../../requests/hooks/useRequest";
-import type { ProposalDetail, ProposalItem } from "../api/proposalTypes";
+import type { ProposalDetail } from "../api/proposalTypes";
 import { AcceptProposalButton } from "../components/AcceptProposalButton";
 import { ProposalStatusChip } from "../components/ProposalStatusChip";
 import { RejectProposalButton } from "../components/RejectProposalButton";

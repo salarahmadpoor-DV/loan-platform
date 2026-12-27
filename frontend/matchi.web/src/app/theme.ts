@@ -221,14 +221,6 @@ export function createAppTheme(locale: Locale = DEFAULT_LOCALE) {
           },
         },
       },
-      MuiCard: {
-        styleOverrides: {
-          root: {
-            overflow: "hidden",
-            boxShadow: matchiShadows.card,
-          },
-        },
-      },
       MuiCardContent: {
         styleOverrides: {
           root: {
@@ -243,6 +235,49 @@ export function createAppTheme(locale: Locale = DEFAULT_LOCALE) {
       MuiTextField: {
         defaultProps: {
           fullWidth: true,
+        },
+      },
+      MuiOutlinedInput: {
+        styleOverrides: {
+          root: {
+            borderRadius: 12,
+            backgroundColor: matchiColors.surface,
+            transition: "box-shadow 160ms ease, border-color 160ms ease",
+            "& .MuiOutlinedInput-notchedOutline": {
+              borderColor: matchiColors.border,
+            },
+            "&:hover .MuiOutlinedInput-notchedOutline": {
+              borderColor: "#94A3B8",
+            },
+            "&.Mui-focused": {
+              boxShadow: "0 0 0 3px rgba(37, 99, 235, 0.10)",
+            },
+            "&.Mui-focused .MuiOutlinedInput-notchedOutline": {
+              borderWidth: 1.5,
+            },
+            "&.Mui-error.Mui-focused": {
+              boxShadow: "0 0 0 3px rgba(220, 38, 38, 0.08)",
+            },
+          },
+          input: {
+            paddingTop: 13,
+            paddingBottom: 13,
+          },
+          inputSizeSmall: {
+            paddingTop: 10,
+            paddingBottom: 10,
+          },
+        },
+      },
+      MuiCard: {
+        styleOverrides: {
+          root: {
+            overflow: "hidden",
+            border: "1px solid",
+            borderColor: matchiColors.border,
+            boxShadow: matchiShadows.card,
+            borderRadius: matchiRadius.lg,
+          },
         },
       },
       MuiInputLabel: {

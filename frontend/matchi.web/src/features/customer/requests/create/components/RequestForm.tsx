@@ -190,7 +190,7 @@ export function RequestForm({ submitting, onSubmit, initialTitle }: RequestFormP
   );
 
   return (
-    <Stack component="form" spacing={2} onSubmit={handleSubmit} noValidate sx={{ minWidth: 0 }}>
+    <Stack component="form" spacing={{ xs: 2, md: 2.5 }} onSubmit={handleSubmit} noValidate sx={{ minWidth: 0 }}>
       <MarketplaceStepper
         steps={STEP_KEYS.map((key) => t(key))}
         activeStep={step}
@@ -205,10 +205,12 @@ export function RequestForm({ submitting, onSubmit, initialTitle }: RequestFormP
         hideSummaryOnMobile
         main={
           <AppCard>
-            <Stack spacing={2}>
+            <Stack spacing={{ xs: 2, md: 2.5 }}>
               {step === 0 ? (
                 <>
-                  <Typography variant="h6">{t("request.create.step.need")}</Typography>
+                  <Typography variant="h6" sx={{ pb: 1, borderBottom: 1, borderColor: "divider" }}>
+                    {t("request.create.step.need")}
+                  </Typography>
                   <Typography variant="body2" color="text.secondary">
                     {t("request.create.needHint")}
                   </Typography>
@@ -228,7 +230,9 @@ export function RequestForm({ submitting, onSubmit, initialTitle }: RequestFormP
 
               {step === 1 ? (
                 <>
-                  <Typography variant="h6">{t("request.create.step.type")}</Typography>
+                  <Typography variant="h6" sx={{ pb: 1, borderBottom: 1, borderColor: "divider" }}>
+                    {t("request.create.step.type")}
+                  </Typography>
                   <Typography variant="caption" color="text.secondary">
                     {t("request.create.required")}
                   </Typography>
@@ -243,7 +247,9 @@ export function RequestForm({ submitting, onSubmit, initialTitle }: RequestFormP
 
               {step === 2 ? (
                 <>
-                  <Typography variant="h6">{t("request.create.step.describe")}</Typography>
+                  <Typography variant="h6" sx={{ pb: 1, borderBottom: 1, borderColor: "divider" }}>
+                    {t("request.create.step.describe")}
+                  </Typography>
                   <Typography variant="body2" color="text.secondary">
                     {t("request.create.describeHint")}
                   </Typography>
@@ -335,7 +341,9 @@ export function RequestForm({ submitting, onSubmit, initialTitle }: RequestFormP
 
               {step === 3 ? (
                 <>
-                  <Typography variant="h6">{t("request.create.step.location")}</Typography>
+                  <Typography variant="h6" sx={{ pb: 1, borderBottom: 1, borderColor: "divider" }}>
+                    {t("request.create.step.location")}
+                  </Typography>
                   <Typography variant="body2" color="text.secondary">
                     {t("request.create.locationNote")}
                   </Typography>
@@ -363,7 +371,9 @@ export function RequestForm({ submitting, onSubmit, initialTitle }: RequestFormP
 
               {step === 4 ? (
                 <>
-                  <Typography variant="h6">{t("request.create.step.details")}</Typography>
+                  <Typography variant="h6" sx={{ pb: 1, borderBottom: 1, borderColor: "divider" }}>
+                    {t("request.create.step.details")}
+                  </Typography>
                   <Typography variant="body2" color="text.secondary">
                     {t("request.create.detailsHint")}
                   </Typography>
@@ -423,7 +433,9 @@ export function RequestForm({ submitting, onSubmit, initialTitle }: RequestFormP
 
               {step === 5 ? (
                 <>
-                  <Typography variant="h6">{t("request.create.reviewTitle")}</Typography>
+                  <Typography variant="h6" sx={{ pb: 1, borderBottom: 1, borderColor: "divider" }}>
+                    {t("request.create.reviewTitle")}
+                  </Typography>
                   <Typography variant="body2" color="text.secondary">
                     {t("request.create.reviewHint")}
                   </Typography>

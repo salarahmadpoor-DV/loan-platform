@@ -15,6 +15,7 @@ export function ProviderExecutionListPage() {
   const groups = groupByStatus(data ?? [], (item) => item.status, [
     "Pending",
     "InProgress",
+    "AwaitingCustomerConfirmation",
     "Completed",
     "Cancelled",
   ]);

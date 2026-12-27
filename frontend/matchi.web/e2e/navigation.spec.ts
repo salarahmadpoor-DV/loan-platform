@@ -6,6 +6,7 @@ test.describe("mobile public navigation", () => {
   test("opens the public drawer against the physical right edge and closes it", async ({ page }) => {
     const pageErrors: string[] = [];
     page.on("pageerror", (error) => pageErrors.push(error.message));
+    await page.addInitScript(() => localStorage.setItem("matchi.locale", "fa-IR"));
 
     await page.goto("/");
     const menuButton = page.locator('button[aria-controls][aria-expanded="false"]').first();

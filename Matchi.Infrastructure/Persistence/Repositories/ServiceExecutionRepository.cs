@@ -116,6 +116,8 @@ public sealed class ServiceExecutionRepository : IServiceExecutionRepository
         return await _context.ServiceExecutions
             .AsNoTracking()
             .Include(execution => execution.Deal)
+                .ThenInclude(deal => deal.Request)
+            .Include(execution => execution.Deal)
                 .ThenInclude(deal => deal.Proposal)
             .Include(execution => execution.Assignments)
             .Where(execution =>

@@ -53,7 +53,6 @@ export function RequestMatchesPage() {
     </Button>
   );
 
-  const requestOpen = requestQuery.data ? isRequestOpen(requestQuery.data.status) : false;
 
   return (
     <Box sx={{ maxWidth: 960, mx: "auto" }}>

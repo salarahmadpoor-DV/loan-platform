@@ -34,6 +34,8 @@ public sealed class GetMyProviderExecutionsQueryHandler
             .Select(execution => new ProviderExecutionDto(
                 execution.Id,
                 execution.DealId,
+                execution.Deal.RequestId,
+                execution.Deal.Request.Title,
                 execution.BusinessId,
                 execution.Status,
                 execution.ScheduledDate,

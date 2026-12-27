@@ -17,7 +17,6 @@ import { LoadingState } from "../../../shared/ui/LoadingState";
 import { SectionHeader } from "../../../shared/ui/SectionHeader";
 import { CategoryGrid } from "../home/components/CategoryGrid";
 import { CtaSection } from "../home/components/CtaSection";
-import { HeroVisual } from "../home/components/HeroVisual";
 import { ProfessionalCard } from "../home/components/ProfessionalCard";
 import { SearchBar } from "../home/components/SearchBar";
 import { StepCard } from "../home/components/StepCard";
@@ -86,109 +85,105 @@ export function PublicHomePage() {
         component="section"
         aria-labelledby="home-hero-heading"
         sx={{
-          bgcolor: "background.default",
-          backgroundImage: (theme) =>
-            `linear-gradient(165deg, ${theme.palette.primary.main}1F 0%, ${theme.palette.background.default} 46%)`,
+          position: "relative",
+          minHeight: { xs: 520, md: 500 },
+          display: "flex",
+          alignItems: "center",
+          overflow: "hidden",
+          backgroundColor: "#F5F7FC",
+          backgroundImage: `linear-gradient(270deg, rgba(248,250,255,0.98) 0%, rgba(248,250,255,0.94) 34%, rgba(248,250,255,0.50) 53%, rgba(248,250,255,0.02) 76%), url("/images/matchi-hero-photo.webp")`,
+          backgroundPosition: "center",
+          backgroundSize: "cover",
           borderBottom: 1,
           borderColor: "divider",
-          py: { xs: 5, md: 10 },
-          position: "relative",
-          overflow: "hidden",
-          "&::before": {
-            content: '""',
-            position: "absolute",
-            width: { xs: 220, md: 420 },
-            height: { xs: 220, md: 420 },
-            borderRadius: "50%",
-            insetInlineEnd: { xs: -110, md: -180 },
-            top: { xs: -120, md: -210 },
-            background: "radial-gradient(circle, rgba(37,99,235,0.12), transparent 68%)",
-            pointerEvents: "none",
-          },
+          py: { xs: 5, md: 7 },
         }}
       >
-        <Container maxWidth="lg" sx={{ position: "relative", zIndex: 1 }}>
-          <Box
+        <Container maxWidth="lg" sx={{ position: "relative", zIndex: 1, width: "100%" }}>
+          <Stack
+            spacing={{ xs: 2, md: 2.5 }}
             sx={{
-              display: "grid",
-              gap: { xs: 4, md: 7 },
-              gridTemplateColumns: { xs: "1fr", md: "minmax(0, 1.1fr) minmax(0, 0.9fr)" },
-              alignItems: "center",
+              width: { xs: "100%", md: "52%" },
+              maxWidth: 650,
+              ml: "auto",
+              textAlign: "right",
+              alignItems: "stretch",
             }}
           >
-            <Stack spacing={2.5} sx={{ maxWidth: 650 }}>
-              <Typography
-                variant="overline"
-                color="primary.main"
-                sx={{
-                  display: "inline-flex",
-                  alignSelf: "flex-start",
-                  px: 1.5,
-                  py: 0.75,
-                  borderRadius: 99,
-                  bgcolor: "rgba(37,99,235,0.08)",
-                  letterSpacing: 0,
-                }}
-              >
-                {t("public.hero.eyebrow")}
-              </Typography>
-              <Typography id="home-hero-heading" variant="h1" component="h1">
-                {t("public.hero.headline")}
-              </Typography>
-              <Typography variant="body1" color="text.secondary" sx={{ maxWidth: 560, fontSize: { xs: "1rem", md: "1.075rem" }, lineHeight: 1.9 }}>
-                {t("public.hero.subhead")}
-              </Typography>
-              <SearchBar
-                id="home-service-search"
-                label={t("public.hero.searchLabel")}
-                placeholder={t("public.hero.searchPlaceholder")}
-                value={query}
-                onChange={(value) => {
-                  setQuery(value);
-                  if (searchError) {
-                    setSearchError(undefined);
-                  }
-                }}
-                onSubmit={submitSearch}
-                suggestions={suggestions}
-                loading={catalog.isPending}
-                catalogError={catalog.isError}
-                error={searchError}
-                submitSlot={
-                  <Button
-                    type="submit"
-                    variant="contained"
-                    size="large"
-                    sx={{ width: { xs: "100%", sm: "auto" }, minWidth: { sm: 148 } }}
-                  >
-                    {t("public.hero.findService")}
-                  </Button>
+            <Typography
+              variant="overline"
+              color="primary.main"
+              sx={{
+                display: "inline-flex",
+                alignSelf: "flex-start",
+                px: 1.5,
+                py: 0.75,
+                borderRadius: 99,
+                bgcolor: "rgba(37,99,235,0.08)",
+                letterSpacing: 0,
+              }}
+            >
+              {t("public.hero.eyebrow")}
+            </Typography>
+            <Typography id="home-hero-heading" variant="h1" component="h1">
+              {t("public.hero.headline")}
+            </Typography>
+            <Typography
+              variant="body1"
+              color="text.secondary"
+              sx={{ maxWidth: 560, fontSize: { xs: "1rem", md: "1.075rem" }, lineHeight: 1.9 }}
+            >
+              {t("public.hero.subhead")}
+            </Typography>
+            <SearchBar
+              id="home-service-search"
+              label={t("public.hero.searchLabel")}
+              placeholder={t("public.hero.searchPlaceholder")}
+              value={query}
+              onChange={(value) => {
+                setQuery(value);
+                if (searchError) {
+                  setSearchError(undefined);
                 }
-              />
-              <Typography variant="body2" color="text.secondary">
-                {t("public.hero.trustLine")}
-              </Typography>
-              <Stack direction={{ xs: "column", sm: "row" }} spacing={1.5} sx={{ pt: 0.5 }}>
+              }}
+              onSubmit={submitSearch}
+              suggestions={suggestions}
+              loading={catalog.isPending}
+              catalogError={catalog.isError}
+              error={searchError}
+              submitSlot={
                 <Button
-                  variant="outlined"
+                  type="submit"
+                  variant="contained"
                   size="large"
-                  onClick={() => goFind()}
-                  sx={{ width: { xs: "100%", sm: "auto" } }}
+                  sx={{ width: { xs: "100%", sm: "auto" }, minWidth: { sm: 148 } }}
                 >
-                  {t("public.hero.requestService")}
+                  {t("public.hero.findService")}
                 </Button>
-                <Button
-                  variant="outlined"
-                  size="large"
-                  onClick={goJoin}
-                  sx={{ width: { xs: "100%", sm: "auto" } }}
-                >
-                  {t("public.hero.becomeProfessional")}
-                </Button>
-              </Stack>
+              }
+            />
+            <Typography variant="body2" color="text.secondary">
+              {t("public.hero.trustLine")}
+            </Typography>
+            <Stack direction={{ xs: "column", sm: "row" }} spacing={1.5} sx={{ pt: 0.5 }}>
+              <Button
+                variant="outlined"
+                size="large"
+                onClick={() => goFind()}
+                sx={{ width: { xs: "100%", sm: "auto" } }}
+              >
+                {t("public.hero.requestService")}
+              </Button>
+              <Button
+                variant="outlined"
+                size="large"
+                onClick={goJoin}
+                sx={{ width: { xs: "100%", sm: "auto" } }}
+              >
+                {t("public.hero.becomeProfessional")}
+              </Button>
             </Stack>
-            <HeroVisual label={t("public.hero.visualLabel")} />
-          </Box>
+          </Stack>
         </Container>
       </Box>
 

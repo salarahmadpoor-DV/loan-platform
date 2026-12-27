@@ -15,6 +15,7 @@ export type DealDetail = {
   requestId: number;
   proposalId: number;
   customerId: number;
+  requestTitle: string;
   status: string;
   totalPrice: number;
   acceptedAt: string;

@@ -37,6 +37,7 @@ public sealed class DealRepository : IDealRepository
     {
         return await _context.Deals
             .AsNoTracking()
+            .Include(d => d.Request)
             .Where(d =>
                 !d.IsDeleted
                 && !d.Request.IsDeleted
@@ -53,6 +54,7 @@ public sealed class DealRepository : IDealRepository
     {
         return _context.Deals
             .AsNoTracking()
+            .Include(d => d.Request)
             .FirstOrDefaultAsync(
                 d => d.Id == dealId
                      && !d.IsDeleted

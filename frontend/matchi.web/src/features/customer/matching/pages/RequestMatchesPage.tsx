@@ -92,19 +92,21 @@ export function RequestMatchesPage() {
       ) : null}
       {requestQuery.data ? (
         <Box sx={{ mb: 3 }}>
-          <RequestContextCard request={requestQuery.data} />
+          <RequestContextCard
+            request={requestQuery.data}
+            action={proposalsQuery.data && proposalsQuery.data.length > 0 ? (
+              <Button
+                component={RouterLink}
+                to={`/customer/requests/${requestId}/proposals`}
+                variant="outlined"
+                size="small"
+                sx={{ minHeight: 40 }}
+              >
+                {t("matching.viewProposals")}
+              </Button>
+            ) : undefined}
+          />
         </Box>
-      ) : null}
-
-      {requestOpen || (proposalsQuery.data && proposalsQuery.data.length > 0) ? (
-        <Button
-          component={RouterLink}
-          to={`/customer/requests/${requestId}/proposals`}
-          variant="text"
-          sx={{ mb: 2, minHeight: 48 }}
-        >
-          {t("matching.viewProposals")}
-        </Button>
       ) : null}
 
       {cancelled ? (

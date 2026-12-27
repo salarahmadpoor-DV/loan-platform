@@ -1,3 +1,5 @@
+import BuildCircleOutlinedIcon from "@mui/icons-material/BuildCircleOutlined";
+import Inventory2OutlinedIcon from "@mui/icons-material/Inventory2Outlined";
 import {
   Box,
   Button,
@@ -35,6 +37,8 @@ import { CatalogIdSelect } from "./CatalogIdSelect";
 
 type CreateProposalFormProps = {
   requestType: string | undefined;
+  requestTitle?: string;
+  requestDescription?: string | null;
   services: ProviderCatalogService[];
   products: ProviderCatalogProduct[];
   servicesLoading: boolean;
@@ -78,6 +82,8 @@ function PriceRow({
 
 export function CreateProposalForm({
   requestType,
+  requestTitle,
+  requestDescription,
   services,
   products,
   servicesLoading,
@@ -131,12 +137,11 @@ export function CreateProposalForm({
       id: item.serviceId,
       label: item.serviceName?.trim() ? item.serviceName : String(item.serviceId),
     }));
-  const productOptions = products
-    .filter((item) => item.isAvailable)
-    .map((item) => ({
-      id: item.productId,
-      label: item.productName?.trim() ? item.productName : String(item.productId),
-    }));
+  const productOptions = products.map((item) => ({
+    id: item.productId,
+    label: item.productName?.trim() ? item.productName : String(item.productId),
+    disabled: !item.isAvailable,
+  }));
 
   function itemName(item: CreateProposalItemValues): string {
     if (item.itemType === "Service") {
@@ -293,6 +298,15 @@ export function CreateProposalForm({
         hideSummaryOnMobile
         main={
           <Stack spacing={2} sx={{ minWidth: 0 }}>
+            {requestTitle || requestDescription ? (
+              <AppCard>
+                <Stack spacing={0.75}>
+                  <Typography variant="subtitle1" fontWeight={700}>{requestTitle ?? t("provider.proposalCreate.title")}</Typography>
+                  <Typography variant="caption" color="text.secondary">{t("request.detail.description")}</Typography>
+                  <Typography variant="body2" sx={{ whiteSpace: "pre-wrap" }}>{requestDescription?.trim() || t("request.detail.noDescription")}</Typography>
+                </Stack>
+              </AppCard>
+            ) : null}
             <Typography variant="h6">{t("provider.proposalCreate.items")}</Typography>
             {shownErrors.items ? (
               <Typography color="error" variant="caption" role="alert">
@@ -309,9 +323,12 @@ export function CreateProposalForm({
                     alignItems={{ xs: "stretch", sm: "center" }}
                     spacing={1}
                   >
-                    <Typography variant="subtitle1">
-                      {t("provider.proposalCreate.itemN", { n: index + 1 })}
-                    </Typography>
+                    <Stack direction="row" spacing={1} alignItems="center">
+                      {item.itemType === "Service" ? <BuildCircleOutlinedIcon color="primary" /> : <Inventory2OutlinedIcon color="primary" />}
+                      <Typography variant="subtitle1" fontWeight={700}>
+                        {item.itemType === "Service" ? t("request.kind.Service") : t("request.kind.Product")} {index + 1}
+                      </Typography>
+                    </Stack>
                     {values.items.length > 1 ? (
                       <Button
                         type="button"
@@ -540,7 +557,10 @@ export function CreateProposalForm({
           borderColor: "divider",
         }}
       >
-        {submitButton}
+        <Stack spacing={1}>
+          <PriceRow label={t("provider.proposalCreate.totalPrice")} value={formatMoney(Number(values.totalPrice) || computedTotal)} emphasize />
+          {submitButton}
+        </Stack>
       </Box>
       ) : null}
     </Stack>

@@ -1,4 +1,4 @@
-import { Button, Stack, Typography } from "@mui/material";
+import { Button, Divider, Stack, Typography } from "@mui/material";
 import { Link as RouterLink, useParams } from "react-router-dom";
 import { ApiError } from "../../../../shared/api/errors";
 import { t } from "../../../../shared/i18n";
@@ -6,7 +6,6 @@ import { buildCustomerJourney } from "../../../../shared/marketplace/customerJou
 import { AppCard } from "../../../../shared/ui/AppCard";
 import { EmptyState } from "../../../../shared/ui/EmptyState";
 import { ErrorAlert } from "../../../../shared/ui/ErrorAlert";
-import { FormSplitLayout } from "../../../../shared/ui/FormSplitLayout";
 import { JourneyTimeline } from "../../../../shared/ui/JourneyTimeline";
 import { LoadingState } from "../../../../shared/ui/LoadingState";
 import { PageHeader } from "../../../../shared/ui/PageHeader";
@@ -68,129 +67,82 @@ function ProposalDetailBody({ proposal }: { proposal: ProposalDetail }) {
   return (
     <Stack spacing={2}>
       <JourneyTimeline steps={journey} />
-      <Stack direction="row" spacing={1} sx={{ flexWrap: "wrap" }} useFlexGap>
-        <ProposalStatusChip status={proposal.status} />
-        <Button
-          component={RouterLink}
-          to={`/customer/requests/${proposal.requestId}/proposals`}
-          variant="text"
-          sx={{ minHeight: 40 }}
-        >
-          {t("proposal.list.title")}
-        </Button>
-      </Stack>
-
-      <FormSplitLayout
-        wide
-        main={
-          <Stack spacing={2}>
-            <AppCard>
-              <Typography variant="h6" sx={{ mb: 1 }}>
-                {t("proposal.detail.party")}
-              </Typography>
-              <Typography variant="body1">
-                {proposerPartyLabel(proposal.proposerType, proposal.proposerId)}
-              </Typography>
-              <Typography variant="body2" color="text.secondary" sx={{ mt: 0.5 }}>
+      <AppCard>
+        <Stack spacing={2.25}>
+          <Stack direction="row" justifyContent="space-between" alignItems="center" flexWrap="wrap" gap={1}>
+            <Stack spacing={0.5}>
+              <Typography variant="h6">{proposerPartyLabel(proposal.proposerType, proposal.proposerId)}</Typography>
+              <Typography variant="body2" color="text.secondary">
                 {t("proposal.compare.type")}: {proposal.proposerType}
               </Typography>
-              <Typography variant="caption" color="text.secondary" display="block" sx={{ mt: 2 }}>
-                {t("proposal.created", { date: formatDateTime(proposal.createDate) })}
-              </Typography>
-              {proposal.expireAt ? (
-                <Typography variant="caption" color="text.secondary" display="block">
-                  {t("proposal.expire", { date: formatDateTime(proposal.expireAt) })}
-                </Typography>
-              ) : null}
-            </AppCard>
-
-            <AppCard>
-              <Typography variant="h6" sx={{ mb: 1 }}>
-                {t("proposal.detail.message")}
-              </Typography>
-              <Typography variant="body2" sx={{ whiteSpace: "pre-wrap" }}>
-                {proposal.message?.trim() ? proposal.message : t("proposal.noMessage")}
-              </Typography>
-              <Typography variant="subtitle2" sx={{ mt: 2 }}>
-                {t("proposal.detail.schedule")}
-              </Typography>
-              <Typography variant="body2">
-                {schedule ?? t("proposal.compare.noSchedule")}
-              </Typography>
-            </AppCard>
-
-            <AppCard>
-              <Typography variant="h6" sx={{ mb: 1 }}>
-                {t("proposal.detail.request")}
-              </Typography>
-              {requestQuery.isPending ? (
-                <LoadingState label={t("request.detail.loading")} />
-              ) : null}
-              {requestQuery.isError ? <ErrorAlert error={requestQuery.error} /> : null}
-              {requestQuery.data ? (
-                <Stack spacing={1}>
-                  <Typography variant="subtitle1">{requestQuery.data.title}</Typography>
-                  <StatusChip label={requestKindLabel(requestQuery.data.requestType)} tone="info" />
-                  <Button
-                    component={RouterLink}
-                    to={`/customer/requests/${proposal.requestId}`}
-                    variant="text"
-                    sx={{ alignSelf: "flex-start" }}
-                  >
-                    {t("proposal.detail.openRequest")}
-                  </Button>
-                </Stack>
-              ) : null}
-            </AppCard>
-
-            <Typography variant="h6">{t("proposal.detail.items")}</Typography>
-            {items.length === 0 ? (
-              <EmptyState title={t("proposal.detail.noItems")} />
-            ) : (
-              <Stack spacing={1}>
-                {items.map((item) => (
-                  <ProposalItemCard key={item.id} item={item} />
-                ))}
-              </Stack>
-            )}
+            </Stack>
+            <ProposalStatusChip status={proposal.status} />
           </Stack>
-        }
-        summary={
-          <AppCard>
-            <Stack spacing={2}>
-              <Typography variant="h6">{t("proposal.pricingSummary")}</Typography>
-              <PriceSummary
-                subtotal={proposalItemsSubtotal(proposal.items)}
-                deliveryFee={proposal.deliveryFee}
-                total={proposal.totalPrice}
-              />
+          <Typography variant="caption" color="text.secondary">
+            {t("proposal.created", { date: formatDateTime(proposal.createDate) })}
+            {proposal.expireAt ? ` · ${t("proposal.expire", { date: formatDateTime(proposal.expireAt) })}` : ""}
+          </Typography>
+
+          <Divider />
+          <Stack spacing={1}>
+            <Typography variant="subtitle1" fontWeight={700}>{t("proposal.detail.request")}</Typography>
+            {requestQuery.isPending ? <LoadingState label={t("request.detail.loading")} /> : null}
+            {requestQuery.isError ? <ErrorAlert error={requestQuery.error} /> : null}
+            {requestQuery.data ? (
+              <>
+                <Typography variant="body1" fontWeight={600}>{requestQuery.data.title}</Typography>
+                <StatusChip label={requestKindLabel(requestQuery.data.requestType)} tone="info" />
+                <Button component={RouterLink} to={`/customer/requests/${proposal.requestId}`} variant="text" sx={{ alignSelf: "flex-start" }}>
+                  {t("proposal.detail.openRequest")}
+                </Button>
+              </>
+            ) : null}
+          </Stack>
+
+          <Divider />
+          <Stack spacing={1}>
+            <Typography variant="subtitle1" fontWeight={700}>{t("proposal.detail.items")}</Typography>
+            {items.length === 0 ? <Typography variant="body2" color="text.secondary">{t("proposal.detail.noItems")}</Typography> : null}
+            {items.map((item) => {
+              const isService = item.itemType.toLowerCase() === "service";
+              const label = isService
+                ? t("proposal.detail.itemService", { id: item.serviceId ?? "—" })
+                : t("proposal.detail.itemProduct", { id: item.productId ?? "—" });
+              return (
+                <Stack key={item.id} spacing={0.5} sx={{ py: 1 }}>
+                  <Typography variant="body1" fontWeight={600}>{label}</Typography>
+                  {item.description ? <Typography variant="body2" color="text.secondary">{item.description}</Typography> : null}
+                  <Typography variant="body2">{item.quantity} × {formatMoney(item.unitPrice)} = {formatMoney(item.totalPrice)}</Typography>
+                </Stack>
+              );
+            })}
+          </Stack>
+
+          <Divider />
+          <Stack spacing={1}>
+            <Typography variant="subtitle1" fontWeight={700}>{t("proposal.detail.message")}</Typography>
+            <Typography variant="body2" sx={{ whiteSpace: "pre-wrap" }}>
+              {proposal.message?.trim() ? proposal.message : t("proposal.noMessage")}
+            </Typography>
+            <Typography variant="subtitle2">{t("proposal.detail.schedule")}</Typography>
+            <Typography variant="body2">{schedule ?? t("proposal.compare.noSchedule")}</Typography>
+          </Stack>
+
+          <Divider />
+          <Stack spacing={1.5}>
+            <Typography variant="subtitle1" fontWeight={700}>{t("proposal.pricingSummary")}</Typography>
+            <PriceSummary
+              subtotal={proposalItemsSubtotal(proposal.items)}
+              deliveryFee={proposal.deliveryFee}
+              total={proposal.totalPrice}
+            />
+            <Stack direction={{ xs: "column", sm: "row" }} spacing={1}>
               <AcceptProposalButton proposalId={proposal.id} status={proposal.status} fullWidth />
               <RejectProposalButton proposalId={proposal.id} status={proposal.status} fullWidth />
             </Stack>
-          </AppCard>
-        }
-      />
+          </Stack>
+        </Stack>
+      </AppCard>
     </Stack>
-  );
-}
-
-function ProposalItemCard({ item }: { item: ProposalItem }) {
-  const isService = item.itemType.toLowerCase() === "service";
-  const label = isService
-    ? t("proposal.detail.itemService", { id: item.serviceId ?? "—" })
-    : t("proposal.detail.itemProduct", { id: item.productId ?? "—" });
-
-  return (
-    <AppCard>
-      <Typography variant="subtitle1">{label}</Typography>
-      {item.description ? (
-        <Typography variant="body2" color="text.secondary">
-          {item.description}
-        </Typography>
-      ) : null}
-      <Typography variant="body2" color="text.secondary">
-        {item.quantity} × {formatMoney(item.unitPrice)} = {formatMoney(item.totalPrice)}
-      </Typography>
-    </AppCard>
   );
 }

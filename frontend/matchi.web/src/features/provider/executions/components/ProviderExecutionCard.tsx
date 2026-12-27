@@ -1,4 +1,4 @@
-import { Button, Stack, Typography } from "@mui/material";
+import { Button, Dialog, DialogActions, DialogContent, DialogContentText, DialogTitle, Stack, Typography } from "@mui/material";
 import EventOutlinedIcon from "@mui/icons-material/EventOutlined";
 import PlayArrowOutlinedIcon from "@mui/icons-material/PlayArrowOutlined";
 import TaskAltOutlinedIcon from "@mui/icons-material/TaskAltOutlined";
@@ -6,6 +6,7 @@ import { formatDateTime } from "../../../customer/proposals/model/proposalDispla
 import { formatExecutionSchedule } from "../../../customer/deals/model/dealDisplay";
 import { ErrorAlert } from "../../../../shared/ui/ErrorAlert";
 import { t } from "../../../../shared/i18n";
+import { useState } from "react";
 import { AppCard } from "../../../../shared/ui/AppCard";
 import { StatusChip, type StatusTone } from "../../../../shared/ui/StatusChip";
 import type { ProviderExecution } from "../api/providerExecutionTypes";
@@ -34,6 +35,7 @@ type ProviderExecutionCardProps = {
 };
 
 export function ProviderExecutionCard({ execution }: ProviderExecutionCardProps) {
+  const [startDialogOpen, setStartDialogOpen] = useState(false);
   const schedule = formatExecutionSchedule([
     execution.scheduledDate,
     execution.scheduledTimeFrom,
@@ -62,6 +64,8 @@ export function ProviderExecutionCard({ execution }: ProviderExecutionCardProps)
             tone={executionTone(execution.status)}
           />
         </Stack>
+        <Typography variant="subtitle1" fontWeight={700}>{execution.requestTitle}</Typography>
+        <Typography variant="body2" color="text.secondary">{t("request.card.id", { id: execution.requestId })}</Typography>
         <Typography variant="body2">{t("provider.executions.deal", { id: execution.dealId })}</Typography>
         {execution.businessId != null ? (
           <Typography variant="body2">
@@ -101,11 +105,7 @@ export function ProviderExecutionCard({ execution }: ProviderExecutionCardProps)
           <Button
             variant="contained"
             disabled={pending}
-            onClick={() => {
-              start.reset();
-              complete.reset();
-              start.mutate(execution.id);
-            }}
+            onClick={() => setStartDialogOpen(true)}
             sx={{ alignSelf: "flex-start", minHeight: 44 }}
           >
             {start.isPending ? t("provider.executions.starting") : t("provider.executions.start")}
@@ -125,6 +125,16 @@ export function ProviderExecutionCard({ execution }: ProviderExecutionCardProps)
             {complete.isPending ? t("provider.executions.completing") : t("provider.executions.complete")}
           </Button>
         ) : null}
+        <Dialog open={startDialogOpen} onClose={() => setStartDialogOpen(false)}>
+          <DialogTitle>{t("provider.executions.startConfirmTitle")}</DialogTitle>
+          <DialogContent>
+            <DialogContentText>{t("provider.executions.startConfirmBody", { title: execution.requestTitle })}</DialogContentText>
+          </DialogContent>
+          <DialogActions>
+            <Button onClick={() => setStartDialogOpen(false)} color="inherit">{t("common.cancel")}</Button>
+            <Button onClick={() => { setStartDialogOpen(false); start.reset(); complete.reset(); start.mutate(execution.id); }} variant="contained" disabled={pending}>{t("provider.executions.start")}</Button>
+          </DialogActions>
+        </Dialog>
       </Stack>
     </AppCard>
   );

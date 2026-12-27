@@ -4,6 +4,7 @@ public sealed record DealSummaryDto(
     long Id,
     long RequestId,
     long ProposalId,
+    string RequestTitle,
     string Status,
     decimal TotalPrice,
     DateTime AcceptedAt);
@@ -13,6 +14,7 @@ public sealed record DealDetailDto(
     long RequestId,
     long ProposalId,
     long CustomerId,
+    string RequestTitle,
     string Status,
     decimal TotalPrice,
     DateTime AcceptedAt,
@@ -26,6 +28,7 @@ internal static class DealDtoMapper
             deal.Id,
             deal.RequestId,
             deal.ProposalId,
+            deal.Request.Title,
             deal.Status,
             deal.TotalPrice,
             deal.AcceptedAt);
@@ -36,6 +39,7 @@ internal static class DealDtoMapper
             deal.RequestId,
             deal.ProposalId,
             deal.CustomerId,
+            deal.Request.Title,
             deal.Status,
             deal.TotalPrice,
             deal.AcceptedAt,

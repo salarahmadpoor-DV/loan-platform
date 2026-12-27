@@ -248,15 +248,13 @@ export function AppShellLayout({ workspace }: AppShellLayoutProps) {
           anchor={drawerAnchor}
           onClose={closeDrawer}
           ModalProps={{ keepMounted: true }}
-          PaperProps={{
-            dir: theme.direction,
-            // Inline physical positioning prevents the RTL Stylis plugin from
-            // mirroring the temporary drawer onto the left edge.
-            style: {
-              left: drawerAnchor === "right" ? "auto" : 0,
-              right: drawerAnchor === "right" ? 0 : "auto",
-            },
-          }}
+PaperProps={{
+  dir: theme.direction,
+  style: {
+    left: drawerAnchor === "right" ? "auto" : 0,
+    right: drawerAnchor === "right" ? 0 : "auto",
+  },
+}}
           sx={{ "& .MuiDrawer-paper": mobileDrawerPaperSx(theme.direction, { xs: "min(100%, 300px)", sm: DRAWER_WIDTH }) }}
         >
           <Box id={menuId}>{drawerNav}</Box>

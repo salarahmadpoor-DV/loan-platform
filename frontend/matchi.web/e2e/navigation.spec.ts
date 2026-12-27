@@ -17,6 +17,23 @@ test.describe("mobile public navigation", () => {
     await expect(drawer).toBeVisible();
 
     const viewportWidth = page.viewportSize()!.width;
+    const drawerStyles = await drawer.evaluate((el) => {
+  const style = window.getComputedStyle(el);
+
+  return {
+    inlineStyle: el.getAttribute("style"),
+    inlineLeft: (el as HTMLElement).style.left,
+    inlineRight: (el as HTMLElement).style.right,
+    computedLeft: style.left,
+    computedRight: style.right,
+    transform: style.transform,
+    direction: style.direction,
+    width: style.width,
+    cssText: style.cssText,
+  };
+});
+
+console.log("[DRAWER STYLE DETAILS]", drawerStyles);
     await expect.poll(async () => {
       const bounds = await drawer.boundingBox();
       return bounds ? bounds.x + bounds.width : 0;
@@ -72,33 +89,44 @@ test.describe("mobile authenticated workspace navigation", () => {
 
     // Match only backend API paths. Source modules may also contain "/api/"
     // in their path (for example /src/shared/api/httpClient.ts).
-    await page.route(
-      (url) => url.pathname.startsWith("/api/"),
-      async (route) => {
-        const pathname = new URL(route.request().url()).pathname;
+ await page.route(
+  (url) => url.pathname.startsWith("/api/"),
+  async (route) => {
+    const pathname = new URL(route.request().url()).pathname;
 
-        if (pathname === "/api/users/me/workspace") {
-          await route.fulfill({
-            status: 200,
-            contentType: "application/json",
-            body: JSON.stringify({
-              availableWorkspaces: ["provider"],
-              preferredWorkspace: "provider",
-              lastWorkspace: "provider",
-              resolvedWorkspace: "provider",
-            }),
-          });
+    const responses: Record<string, unknown> = {
+      "/api/users/me/workspace": {
+        availableWorkspaces: ["provider"],
+        preferredWorkspace: "provider",
+        lastWorkspace: "provider",
+        resolvedWorkspace: "provider",
+      },
 
-          return;
-        }
+      "/api/providers/me": {},
 
-        await route.fulfill({
-          status: 200,
-          contentType: "application/json",
-          body: "{}",
-        });
-      }
-    );
+      "/api/provider/requests": [],
+      "/api/provider/proposals": [],
+      "/api/provider/deals": [],
+      "/api/provider/executions": [],
+      "/api/providers/me/invitations": [],
+    };
+
+    if (!(pathname in responses)) {
+      await route.fulfill({
+        status: 404,
+        contentType: "application/json",
+        body: JSON.stringify({ message: "Unmocked API endpoint" }),
+      });
+      return;
+    }
+
+    await route.fulfill({
+      status: 200,
+      contentType: "application/json",
+      body: JSON.stringify(responses[pathname]),
+    });
+  }
+);
 
     await page.goto("/provider/dashboard");
     await expect(page).toHaveURL(/\/provider\/dashboard\/?$/);
@@ -108,9 +136,61 @@ test.describe("mobile authenticated workspace navigation", () => {
 
     const drawer = page.locator(".MuiDrawer-paper").last();
     await expect(drawer).toBeVisible();
-    await expect(page.locator("#workspace-nav")).toBeVisible();
+    const drawerDebug = await drawer.evaluate((element) => {
+  const style = window.getComputedStyle(element);
+  const rect = element.getBoundingClientRect();
+  const parent = element.parentElement;
 
-    const viewportWidth = page.viewportSize()!.width;
+  return {
+    className: element.className,
+    rect: {
+      x: rect.x,
+      y: rect.y,
+      width: rect.width,
+      height: rect.height,
+      right: rect.right,
+    },
+    position: style.position,
+    transform: style.transform,
+    left: style.left,
+    right: style.right,
+    direction: style.direction,
+    parentClass: parent?.className,
+    viewportWidth: window.innerWidth,
+    documentWidth: document.documentElement.scrollWidth,
+  };
+});
+
+console.log("[DRAWER DEBUG]", drawerDebug);
+
+await expect(page.locator("#workspace-nav")).toBeVisible();
+
+// فقط برای بررسی استایل بعد از پایان انیمیشن Drawer
+await page.waitForTimeout(500);
+
+const drawerStyleDetails = await drawer.evaluate((el) => {
+  const paper = el as HTMLElement;
+  const style = window.getComputedStyle(paper);
+  const parent = paper.parentElement;
+
+  return {
+    inlineStyle: paper.getAttribute("style"),
+    inlineLeft: paper.style.left,
+    inlineRight: paper.style.right,
+    computedLeft: style.left,
+    computedRight: style.right,
+    transform: style.transform,
+    direction: style.direction,
+    width: style.width,
+    parentDirection: parent
+      ? window.getComputedStyle(parent).direction
+      : null,
+  };
+});
+
+console.log("[DRAWER STYLE DETAILS]", drawerStyleDetails);
+
+const viewportWidth = page.viewportSize()!.width;
     await expect.poll(async () => {
       const bounds = await drawer.boundingBox();
       return bounds ? bounds.x + bounds.width : 0;

@@ -1,4 +1,5 @@
 import { Stack, Typography } from "@mui/material";
+import type { ReactNode } from "react";
 import { t } from "../../../../shared/i18n";
 import { AppCard } from "../../../../shared/ui/AppCard";
 import { StatusChip } from "../../../../shared/ui/StatusChip";
@@ -12,9 +13,10 @@ import { RequestStatusChip } from "./RequestStatusChip";
 
 type RequestContextCardProps = {
   request: RequestDto;
+  action?: ReactNode;
 };
 
-export function RequestContextCard({ request }: RequestContextCardProps) {
+export function RequestContextCard({ request, action }: RequestContextCardProps) {
   const place = requestLocationSummary(request.location);
   const snippet = requestDescriptionSnippet(request.description, 180);
 
@@ -41,8 +43,9 @@ export function RequestContextCard({ request }: RequestContextCardProps) {
             {place}
           </Typography>
         ) : null}
+        {action ? <Stack direction="row" sx={{ pt: 0.5 }}>{action}</Stack> : null}
         <Typography variant="caption" color="text.secondary">
-          {t("request.card.created", { date: formatRequestDate(request.createDate) })}
+          {t("request.card.created", { date: formatRequestDate(request.createDate) })
           {" · "}
           {t("request.card.counts", {
             services: request.services.length,

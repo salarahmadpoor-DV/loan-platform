@@ -8,6 +8,7 @@ import { ErrorAlert } from "../../../../shared/ui/ErrorAlert";
 import { LoadingState } from "../../../../shared/ui/LoadingState";
 import { PageHeader } from "../../../../shared/ui/PageHeader";
 import { StatusChip } from "../../../../shared/ui/StatusChip";
+import { OrderNumber } from "../../../../shared/ui/OrderNumber";
 import { formatDateTime } from "../../../customer/proposals/model/proposalDisplay";
 import { requestKindLabel } from "../../../customer/requests/api/requestTypes";
 import { RequestStatusChip } from "../../../customer/requests/components/RequestStatusChip";
@@ -97,9 +98,7 @@ function ProviderRequestDetailBody({ item }: { item: ProviderRequestInboxItem })
       <Stack direction="row" spacing={1} sx={{ flexWrap: "wrap" }} useFlexGap>
         <StatusChip label={requestKindLabel(item.requestType)} tone="info" />
         <RequestStatusChip status={item.status} />
-        <Typography variant="caption" color="text.secondary" sx={{ alignSelf: "center" }}>
-          {t("provider.requests.requestId", { id: item.requestId })}
-        </Typography>
+        <OrderNumber value={item.requestId} compact />
       </Stack>
 
       <AppCard>

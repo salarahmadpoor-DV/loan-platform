@@ -11,6 +11,7 @@ import { ErrorAlert } from "../../../../../shared/ui/ErrorAlert";
 import { LoadingState } from "../../../../../shared/ui/LoadingState";
 import { PageHeader } from "../../../../../shared/ui/PageHeader";
 import { StatusChip } from "../../../../../shared/ui/StatusChip";
+import { OrderNumber } from "../../../../../shared/ui/OrderNumber";
 import { useProviderRequestInbox } from "../../../requests/hooks/useProviderRequestInbox";
 import { inboxLocationLines } from "../../../requests/model/inboxDisplay";
 import type { ProviderRequestInboxItem } from "../../../requests/api/providerRequestTypes";
@@ -65,7 +66,7 @@ export function CreateProviderProposalPage() {
         <Box role="status">
         <EmptyState
           title={t("provider.proposalCreate.successTitle")}
-          body={t("provider.proposalCreate.successBody", { id: create.data.proposalId })}
+          body={t("provider.proposalCreate.successBody")}
           action={
             <Stack direction={{ xs: "column", sm: "row" }} spacing={1} sx={{ flexWrap: "wrap" }} useFlexGap>
               <Button component={RouterLink} to={requestPath} variant="outlined" sx={{ minHeight: 48 }}>
@@ -107,10 +108,11 @@ export function CreateProviderProposalPage() {
       <AppCard>
         <Stack spacing={1}>
           <Typography variant="subtitle1">
-            {inboxItem ? inboxItem.title : t("provider.requests.requestId", { id: requestId })}
+            {inboxItem ? inboxItem.title : t("provider.requests.detailTitle")}
           </Typography>
           <Typography variant="body2" color="text.secondary">
-            {t("provider.proposalCreate.body", { id: requestId })}
+            {t("provider.proposalCreate.body")
+            <OrderNumber value={requestId} compact />}
           </Typography>
           {inboxItem ? (
             <>

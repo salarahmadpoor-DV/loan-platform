@@ -11,6 +11,7 @@ import { LoadingState } from "../../../../shared/ui/LoadingState";
 import { ItemActions } from "../../../../shared/ui/OverflowActions";
 import { PageHeader } from "../../../../shared/ui/PageHeader";
 import { StatusChip } from "../../../../shared/ui/StatusChip";
+import { OrderNumber } from "../../../../shared/ui/OrderNumber";
 import {
   requestKindLabel,
   type RequestDto,
@@ -113,9 +114,7 @@ function RequestDetailBody({ request }: { request: RequestDto }) {
       <Stack direction="row" spacing={1} sx={{ flexWrap: "wrap" }} useFlexGap>
         <StatusChip label={requestKindLabel(request.requestType)} tone="info" />
         <RequestStatusChip status={request.status} />
-        <Typography variant="caption" color="text.secondary" sx={{ alignSelf: "center" }}>
-          {t("request.card.id", { id: request.id })}
-        </Typography>
+        <OrderNumber value={request.id} compact />
       </Stack>
 
       <ItemActions

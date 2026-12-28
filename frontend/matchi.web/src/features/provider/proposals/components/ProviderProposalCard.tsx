@@ -8,6 +8,7 @@ import {
 import { t } from "../../../../shared/i18n";
 import { AppCard } from "../../../../shared/ui/AppCard";
 import { PriceSummary } from "../../../../shared/ui/PriceSummary";
+import { OrderNumber } from "../../../../shared/ui/OrderNumber";
 import type { ProviderProposal } from "../api/providerProposalTypes";
 
 type ProviderProposalCardProps = {
@@ -28,17 +29,16 @@ export function ProviderProposalCard({ proposal }: ProviderProposalCardProps) {
           sx={{ flexWrap: "wrap" }}
           useFlexGap
         >
-          <Typography variant="h6">{t("deal.proposalRef", { id: proposal.id })}</Typography>
+          <OrderNumber value={proposal.requestId} compact />
           <ProposalStatusChip status={proposal.status} />
         </Stack>
-        <Typography variant="body2">{t("deal.requestRef", { id: proposal.requestId })}</Typography>
         <PriceSummary total={proposal.totalPrice} />
         <Typography variant="caption" color="text.secondary">
           {t("proposal.created", { date: formatDateTime(proposal.createDate) })}
         </Typography>
         {hasDeal ? (
           <Typography variant="body2">
-            {t("provider.proposals.linkedDeal", { id: proposal.dealId as number })}
+{t("provider.proposals.linkedDeal")}
           </Typography>
         ) : (
           <Typography variant="body2" color="text.secondary">

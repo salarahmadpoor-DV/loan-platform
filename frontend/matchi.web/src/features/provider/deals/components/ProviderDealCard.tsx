@@ -8,6 +8,7 @@ import { t } from "../../../../shared/i18n";
 import { AppCard } from "../../../../shared/ui/AppCard";
 import { ErrorAlert } from "../../../../shared/ui/ErrorAlert";
 import { PriceSummary } from "../../../../shared/ui/PriceSummary";
+import { OrderNumber } from "../../../../shared/ui/OrderNumber";
 import { useMyProviderExecutions } from "../../executions/hooks/useMyProviderExecutions";
 import { createDealExecution } from "../api/providerDealsApi";
 import type { ProviderDeal } from "../api/providerDealTypes";
@@ -44,11 +45,9 @@ export function ProviderDealCard({ deal }: ProviderDealCardProps) {
           sx={{ flexWrap: "wrap" }}
           useFlexGap
         >
-          <Typography variant="h6">{t("provider.deals.dealId", { id: deal.id })}</Typography>
+          <OrderNumber value={deal.requestId} compact />
           <DealStatusChip status={deal.status} />
         </Stack>
-        <Typography variant="body2">{t("deal.requestRef", { id: deal.requestId })}</Typography>
-        <Typography variant="body2">{t("deal.proposalRef", { id: deal.proposalId })}</Typography>
         <PriceSummary total={deal.totalPrice} />
         <Typography variant="caption" color="text.secondary">
           {t("deal.accepted", { date: formatDateTime(deal.acceptedAt) })}

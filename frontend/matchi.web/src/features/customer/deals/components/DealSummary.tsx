@@ -1,5 +1,6 @@
 import { Stack, Typography } from "@mui/material";
 import { t } from "../../../../shared/i18n";
+import { OrderNumber } from "../../../../shared/ui/OrderNumber";
 import { formatDateTime, formatMoney } from "../../proposals/model/proposalDisplay";
 import type { DealDetail, DealSummary } from "../api/dealTypes";
 import { DealStatusChip } from "./DealStatusChip";
@@ -17,9 +18,7 @@ export function DealSummary({ deal }: DealSummaryProps) {
         <DealStatusChip status={deal.status} />
       </Stack>
       <Typography variant="h6">{deal.requestTitle}</Typography>
-      <Typography variant="body2" color="text.secondary">{t("deal.orderCode", { id: deal.id })}</Typography>
-      <Typography variant="body2" color="text.secondary">{t("deal.requestRef", { id: deal.requestId })}</Typography>
-      <Typography variant="body2" color="text.secondary">{t("deal.proposalRef", { id: deal.proposalId })}</Typography>
+      <OrderNumber value={deal.requestId} />
       <Typography variant="body2">
         {t("deal.price")}: {formatMoney(deal.totalPrice)}
       </Typography>

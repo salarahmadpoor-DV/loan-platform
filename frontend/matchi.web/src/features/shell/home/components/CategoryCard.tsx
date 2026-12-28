@@ -59,17 +59,28 @@ export function CategoryCard({ category, onSelect }: CategoryCardProps) {
         }}
       >
         <Box
-          component="img"
-          src={photo}
-          alt=""
-          loading="lazy"
           sx={{
-            display: "block",
+            position: "relative",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
             width: "100%",
-            height: { xs: 112, sm: 124 },
-            objectFit: "cover",
-            backgroundColor: "action.hover",
+            height: { xs: 76, sm: 88 },
+            overflow: "hidden",
+            background: "linear-gradient(135deg, #E9EEFF 0%, #F9E9D7 100%)",
+            "& img": { width: "100%", height: "100%", objectFit: "cover" },
           }}
+        >
+          <Glyph sx={{ position: "absolute", fontSize: 42, color: "primary.main", opacity: 0.65 }} aria-hidden />
+          <Box
+            component="img"
+            src={photo}
+            alt=""
+            loading="lazy"
+            onError={(event) => { event.currentTarget.style.display = "none"; }}
+            sx={{ position: "relative", zIndex: 1, width: "100%", height: "100%", objectFit: "cover" }}
+          />
+        </Box>
         />
         <Stack direction="row" spacing={1} alignItems="center" sx={{ p: 1.5 }}>
           <Box

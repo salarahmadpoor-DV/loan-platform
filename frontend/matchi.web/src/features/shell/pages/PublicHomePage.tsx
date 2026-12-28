@@ -106,8 +106,8 @@ export function PublicHomePage() {
           sx={{
             display: "grid",
             direction: "ltr",
-            gridTemplateColumns: { xs: "1fr", md: "58% 42%" },
-            minHeight: { xs: "auto", md: 220, lg: 230 },
+            gridTemplateColumns: { xs: "1fr", md: "55% 45%" },
+            minHeight: { xs: "auto", md: 290, lg: 320 },
             height: "auto",
           }}
         >
@@ -115,11 +115,11 @@ export function PublicHomePage() {
             aria-hidden="true"
             sx={{
               minWidth: 0,
-              minHeight: { xs: 190, sm: 220, md: 220, lg: 230 },
+              minHeight: { xs: 220, sm: 250, md: 290, lg: 320 },
               backgroundColor: "#E8EAF0",
-              backgroundImage: 'url("/images/matchi-hero-photo.webp")',
+              backgroundImage: 'url("/matchi-hero-photo.webp")',
               backgroundSize: "cover",
-              backgroundPosition: { xs: "center center", md: "center 43%" },
+              backgroundPosition: { xs: "center center", md: "center 46%" },
               order: { xs: 1, md: 0 },
             }}
           />
@@ -141,7 +141,7 @@ export function PublicHomePage() {
               <Typography
                 component="span"
                 sx={{
-                  fontSize: { xs: 27, md: 29 },
+                  fontSize: { xs: 29, md: 34 },
                   lineHeight: 1,
                   fontWeight: 900,
                   color: "#F28A00",
@@ -153,7 +153,7 @@ export function PublicHomePage() {
               <Typography
                 component="span"
                 sx={{
-                  fontSize: { xs: 23, md: 25 },
+                  fontSize: { xs: 25, md: 29 },
                   lineHeight: 1,
                   fontWeight: 800,
                   color: "#101A55",
@@ -169,7 +169,7 @@ export function PublicHomePage() {
               component="h1"
               sx={{
                 color: "#11194F",
-                fontSize: { xs: "1.2rem", sm: "1.3rem", md: "1.25rem", lg: "1.4rem" },
+                fontSize: { xs: "1.25rem", sm: "1.4rem", md: "1.5rem", lg: "1.65rem" },
                 lineHeight: 1.35,
                 fontWeight: 800,
               }}
@@ -180,7 +180,7 @@ export function PublicHomePage() {
               variant="body1"
               sx={{
                 color: "#343B67",
-                fontSize: { xs: "0.78rem", md: "0.78rem" },
+                fontSize: { xs: "0.82rem", md: "0.9rem" },
                 lineHeight: 1.55,
               }}
             >

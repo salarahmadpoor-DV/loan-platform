@@ -5,6 +5,7 @@ import PlayArrowOutlinedIcon from "@mui/icons-material/PlayArrowOutlined";
 import TaskAltOutlinedIcon from "@mui/icons-material/TaskAltOutlined";
 import { t } from "../../../../shared/i18n";
 import { AppCard } from "../../../../shared/ui/AppCard";
+import { OrderNumber } from "../../../../shared/ui/OrderNumber";
 import { EmptyState } from "../../../../shared/ui/EmptyState";
 import { ErrorAlert } from "../../../../shared/ui/ErrorAlert";
 import { LoadingState } from "../../../../shared/ui/LoadingState";
@@ -18,10 +19,11 @@ import { ExecutionStatusChip } from "./ExecutionStatusChip";
 
 type ExecutionCardProps = {
   dealId: number;
+  orderNumber: number;
   execution: ServiceExecution;
 };
 
-export function ExecutionCard({ dealId, execution }: ExecutionCardProps) {
+export function ExecutionCard({ dealId, orderNumber, execution }: ExecutionCardProps) {
   const confirm = useConfirmExecutionCompletion(dealId);
   const assignmentsQuery = useExecutionAssignments(execution.id);
   const schedule = formatExecutionSchedule([
@@ -42,14 +44,9 @@ export function ExecutionCard({ dealId, execution }: ExecutionCardProps) {
           alignItems={{ xs: "flex-start", sm: "center" }}
           spacing={1}
         >
-          <Typography variant="h6">{t("deal.execution.id", { id: execution.id })}</Typography>
+          <OrderNumber value={orderNumber} compact />
           <ExecutionStatusChip status={execution.status} />
         </Stack>
-        {execution.businessId != null ? (
-          <Typography variant="body2">
-            {t("deal.execution.business", { id: execution.businessId })}
-          </Typography>
-        ) : null}
         <Stack direction="row" spacing={1} alignItems="center">
           <EventOutlinedIcon fontSize="small" color="action" />
           <Typography variant="body2">

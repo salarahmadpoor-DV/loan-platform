@@ -19,12 +19,14 @@ export function CustomerDashboardPage() {
   const dealsQuery = useMyDeals();
   const requests = requestsQuery.data ?? [];
   const deals = dealsQuery.data ?? [];
-  const openRequests = requests.filter((item) => isRequestOpen(item.status));
+  const dealRequestIds = new Set(deals.map((deal) => deal.requestId));
+  const requestsWithoutDeals = requests.filter((item) => !dealRequestIds.has(item.id));
+  const openRequests = requestsWithoutDeals.filter((item) => isRequestOpen(item.status));
   const activeDeals = deals.filter((item) => item.status.toLowerCase() === "active");
-  const recent = requests.slice(0, 5);
+  const recent = requestsWithoutDeals.slice(0, 5);
   const isPending = requestsQuery.isPending || dealsQuery.isPending;
-  const isError = requestsQuery.isError;
-  const error = requestsQuery.error;
+  const isError = requestsQuery.isError || dealsQuery.isError;
+  const error = requestsQuery.error ?? dealsQuery.error;
 
   return (
     <Stack spacing={{ xs: 2.5, md: 3 }}>
@@ -50,7 +52,7 @@ export function CustomerDashboardPage() {
       {isPending ? <LoadingState label={t("dashboard.loading")} /> : null}
       {isError ? <ErrorAlert error={error} /> : null}
 
-      {!isPending && !isError && requests.length === 0 && activeDeals.length === 0 ? (
+      {!isPending && !isError && requestsWithoutDeals.length === 0 && deals.length === 0 ? (
         <EmptyState title={t("dashboard.emptyTitle")} body={t("dashboard.emptyBody")} illustration="requests" />
       ) : null}
 
@@ -199,9 +201,9 @@ export function CustomerDashboardPage() {
         </Stack>
       ) : null}
 
-      {!isPending && !isError && requests.length > 0 ? (
+      {!isPending && !isError && requestsWithoutDeals.length > 0 ? (
         <Typography variant="caption" color="text.secondary">
-          {t("dashboard.summaryLine", { total: requests.length, open: openRequests.length })}
+          {t("dashboard.summaryLine", { total: requestsWithoutDeals.length, open: openRequests.length })}
         </Typography>
       ) : null}
     </Stack>

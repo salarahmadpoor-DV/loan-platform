@@ -9,11 +9,19 @@ import { ResponsiveCardGrid } from "../../../../shared/ui/ResponsiveCardGrid";
 import { Add } from "../../../../shared/ui/icons";
 import { RequestCard } from "../components/RequestCard";
 import { useMyRequests } from "../hooks/useMyRequests";
+import { useMyDeals } from "../../deals/hooks/useMyDeals";
 import { compareMyRequests } from "../model/requestPresentation";
 
 export function RequestListPage() {
-  const { data, isPending, isError, error } = useMyRequests();
-  const requests = [...(data ?? [])].sort(compareMyRequests);
+  const requestsQuery = useMyRequests();
+  const dealsQuery = useMyDeals();
+  const isPending = requestsQuery.isPending || dealsQuery.isPending;
+  const isError = requestsQuery.isError || dealsQuery.isError;
+  const error = requestsQuery.error ?? dealsQuery.error;
+  const dealRequestIds = new Set((dealsQuery.data ?? []).map((deal) => deal.requestId));
+  const requests = [...(requestsQuery.data ?? [])]
+    .filter((request) => !dealRequestIds.has(request.id))
+    .sort(compareMyRequests);
 
   return (
     <>

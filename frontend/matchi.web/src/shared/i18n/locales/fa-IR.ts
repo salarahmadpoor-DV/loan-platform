@@ -730,7 +730,6 @@ export const faIR: Record<MessageKey, string> = {
   "provider.proposalCreate.notOpen": "فقط درخواست باز پیشنهاد می‌پذیرد. در صورت بسته بودن، سرور پیشنهاد را رد می‌کند.",
   "provider.proposalCreate.successTitle": "پیشنهاد ثبت شد",
   "provider.proposalCreate.successBody": "پیشنهاد شما ثبت شد. پس از پذیرش مشتری، معامله ایجاد می‌شود.",
-    "پیشنهاد {id} ثبت شد. تا وقتی مشتری پیشنهادی را نپذیرد معامله ساخته نمی‌شود.",
   "provider.proposalCreate.viewMine": "پیشنهادهای من",
   "provider.proposalCreate.validation.totalPrice": "مبلغ کل باید صفر یا بیشتر باشد.",
   "provider.proposalCreate.validation.deliveryFee": "هزینه ارسال باید صفر یا بیشتر باشد.",

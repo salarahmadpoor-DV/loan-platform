@@ -8,10 +8,11 @@ import { ExecutionCard } from "./ExecutionCard";
 
 type DealExecutionSectionProps = {
   dealId: number;
+  orderNumber: number;
   requestType: string | undefined;
 };
 
-export function DealExecutionSection({ dealId, requestType }: DealExecutionSectionProps) {
+export function DealExecutionSection({ dealId, orderNumber, requestType }: DealExecutionSectionProps) {
   const { data, isPending, isError, error, refetch, isFetching } = useDealExecutions(dealId);
   const isProduct = requestType === "Product";
 
@@ -55,7 +56,7 @@ export function DealExecutionSection({ dealId, requestType }: DealExecutionSecti
             <Alert severity="info">{t("deal.execution.waitingProvider")}</Alert>
           ) : null}
           {data.map((execution) => (
-            <ExecutionCard key={execution.id} dealId={dealId} execution={execution} />
+            <ExecutionCard key={execution.id} dealId={dealId} orderNumber={orderNumber} execution={execution} />
           ))}
         </Stack>
       ) : null}

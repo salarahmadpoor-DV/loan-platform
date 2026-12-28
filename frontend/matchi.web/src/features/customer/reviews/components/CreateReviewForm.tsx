@@ -2,6 +2,7 @@ import { Alert, Button, FormControl, FormControlLabel, FormLabel, Radio, RadioGr
 import { useState } from "react";
 import { t } from "../../../../shared/i18n";
 import { ErrorAlert } from "../../../../shared/ui/ErrorAlert";
+import { AppCard } from "../../../../shared/ui/AppCard";
 import type { ReviewTarget } from "../api/reviewTypes";
 import { useCreateReview } from "../hooks/useCreateReview";
 import { reviewTargetLabel } from "../model/reviewDisplay";
@@ -27,14 +28,17 @@ export function CreateReviewForm({ dealId, targets, disabled }: CreateReviewForm
 
   if (create.isSuccess) {
     return (
-      <Alert severity="success">
-        <Typography variant="subtitle2">{t("review.form.successTitle")}</Typography>
-        {t("review.form.success")}
-      </Alert>
+      <AppCard>
+        <Alert severity="success">
+          <Typography variant="subtitle2">{t("review.form.successTitle")}</Typography>
+          {t("review.form.success")}
+        </Alert>
+      </AppCard>
     );
   }
 
   return (
+    <AppCard>
     <Stack
       component="form"
       spacing={1.5}
@@ -125,5 +129,6 @@ export function CreateReviewForm({ dealId, targets, disabled }: CreateReviewForm
         {create.isPending ? t("review.form.submitting") : t("review.form.submit")}
       </Button>
     </Stack>
+    </AppCard>
   );
 }

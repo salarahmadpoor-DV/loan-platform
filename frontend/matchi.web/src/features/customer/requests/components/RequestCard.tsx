@@ -3,6 +3,7 @@ import { Link as RouterLink } from "react-router-dom";
 import { t } from "../../../../shared/i18n";
 import { AppCard } from "../../../../shared/ui/AppCard";
 import { ItemActions } from "../../../../shared/ui/OverflowActions";
+import { OrderNumber } from "../../../../shared/ui/OrderNumber";
 import { StatusChip } from "../../../../shared/ui/StatusChip";
 import { requestKindLabel, type RequestDto } from "../api/requestTypes";
 import {
@@ -45,9 +46,7 @@ export function RequestCard({ request }: RequestCardProps) {
         </Stack>
         <Stack direction="row" spacing={1} sx={{ flexWrap: "wrap" }} useFlexGap>
           <StatusChip label={requestKindLabel(request.requestType)} tone="info" />
-          <Typography variant="caption" color="text.secondary" sx={{ alignSelf: "center" }}>
-            {t("request.card.id", { id: request.id })}
-          </Typography>
+          <OrderNumber value={request.id} compact />
         </Stack>
         {snippet ? (
           <Typography variant="body2" color="text.secondary">

@@ -5,6 +5,7 @@ import { requestKindLabel } from "../../../customer/requests/api/requestTypes";
 import { RequestStatusChip } from "../../../customer/requests/components/RequestStatusChip";
 import { t } from "../../../../shared/i18n";
 import { AppCard } from "../../../../shared/ui/AppCard";
+import { OrderNumber } from "../../../../shared/ui/OrderNumber";
 import { StatusChip } from "../../../../shared/ui/StatusChip";
 import type { ProviderRequestInboxItem } from "../api/providerRequestTypes";
 import { inboxHeading, inboxLocationLines } from "../model/inboxDisplay";
@@ -37,11 +38,7 @@ export function RequestCard({ item }: RequestCardProps) {
           <RequestStatusChip status={item.status} />
         </Stack>
         <Typography variant="h6">{heading}</Typography>
-        {item.serviceSummary?.trim() ? (
-          <Typography variant="caption" color="text.secondary">
-            {t("provider.requests.requestId", { id: item.requestId })}
-          </Typography>
-        ) : null}
+        <OrderNumber value={item.requestId} />
         {item.categorySummary ? (
           <Typography variant="body2" color="text.secondary">
             {t("provider.requests.categorySummary", { summary: item.categorySummary })}

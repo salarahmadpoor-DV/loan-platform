@@ -1,4 +1,5 @@
-import { Button, Stack, Typography } from "@mui/material";
+import { Button, Paper, Stack, Table, TableBody, TableCell, TableContainer, TableHead, TableRow, Typography, useMediaQuery } from "@mui/material";
+import { useTheme } from "@mui/material/styles";
 import { dealStatusLabel } from "../../../customer/deals/model/dealDisplay";
 import { t } from "../../../../shared/i18n";
 import { groupByStatus } from "../../../../shared/marketplace/groupByStatus";
@@ -8,15 +9,14 @@ import { LoadingState } from "../../../../shared/ui/LoadingState";
 import { PageHeader } from "../../../../shared/ui/PageHeader";
 import { ResponsiveCardGrid } from "../../../../shared/ui/ResponsiveCardGrid";
 import { ProviderDealCard } from "../components/ProviderDealCard";
+import { ProviderDealTableRow } from "../components/ProviderDealTableRow";
 import { useMyProviderDeals } from "../hooks/useMyProviderDeals";
 
 export function ProviderDealListPage() {
+  const theme = useTheme();
+  const desktop = useMediaQuery(theme.breakpoints.up("md"));
   const { data, isPending, isError, error, refetch, isFetching } = useMyProviderDeals();
-  const groups = groupByStatus(data ?? [], (item) => item.status, [
-    "Active",
-    "Completed",
-    "Cancelled",
-  ]);
+  const groups = groupByStatus(data ?? [], (item) => item.status, ["Active", "Completed", "Cancelled"]);
 
   return (
     <>
@@ -25,14 +25,7 @@ export function ProviderDealListPage() {
       {isError ? (
         <Stack spacing={2}>
           <ErrorAlert error={error} />
-          <Button
-            variant="outlined"
-            onClick={() => {
-              void refetch();
-            }}
-            disabled={isFetching}
-            sx={{ minHeight: 44, alignSelf: "flex-start" }}
-          >
+          <Button variant="outlined" onClick={() => { void refetch(); }} disabled={isFetching} sx={{ minHeight: 44, alignSelf: "flex-start" }}>
             {t("provider.deals.retry")}
           </Button>
         </Stack>
@@ -43,11 +36,22 @@ export function ProviderDealListPage() {
       {groups.map((group) => (
         <Stack key={group.status} spacing={1.5} sx={{ mb: 3 }}>
           <Typography variant="h6">{dealStatusLabel(group.status)}</Typography>
-          <ResponsiveCardGrid>
-            {group.items.map((deal) => (
-              <ProviderDealCard key={deal.id} deal={deal} />
-            ))}
-          </ResponsiveCardGrid>
+          {desktop ? (
+            <TableContainer component={Paper} variant="outlined">
+              <Table size="medium">
+                <TableHead><TableRow>
+                  <TableCell>{t("provider.table.orderNumber")}</TableCell>
+                  <TableCell>{t("provider.table.status")}</TableCell>
+                  <TableCell>{t("provider.table.price")}</TableCell>
+                  <TableCell>{t("provider.table.date")}</TableCell>
+                  <TableCell>{t("provider.table.actions")}</TableCell>
+                </TableRow></TableHead>
+                <TableBody>{group.items.map((deal) => <ProviderDealTableRow key={deal.id} deal={deal} />)}</TableBody>
+              </Table>
+            </TableContainer>
+          ) : (
+            <ResponsiveCardGrid>{group.items.map((deal) => <ProviderDealCard key={deal.id} deal={deal} />)}</ResponsiveCardGrid>
+          )}
         </Stack>
       ))}
     </>

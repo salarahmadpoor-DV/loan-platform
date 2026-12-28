@@ -37,7 +37,7 @@ export const enUS: Record<MessageKey, string> = {
   "nav.reviews": "Reviews",
   "nav.catalog": "Catalog",
   "nav.proposals": "My proposals",
-  "nav.executions": "Orders & executions",
+  "nav.executions": "Orders",
   "nav.members": "Members",
   "nav.profile": "Profile",
   "nav.offerings": "My services & products",
@@ -772,7 +772,7 @@ export const enUS: Record<MessageKey, string> = {
   "provider.deals.dealId": "Deal",
   "provider.deals.createExecution": "Start execution",
   "provider.deals.creatingExecution": "Creating execution…",
-  "provider.executions.title": "Executions",
+  "provider.executions.title": "Orders",
   "provider.executions.description":
     "Executions where you are the proposal party or have an Assigned assignment.",
   "provider.executions.loading": "Loading executions",

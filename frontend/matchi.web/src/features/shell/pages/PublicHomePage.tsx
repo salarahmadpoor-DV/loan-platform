@@ -86,7 +86,6 @@ export function PublicHomePage() {
         aria-labelledby="home-hero-heading"
         sx={{
           width: "100%",
-          width: "100%",
           maxWidth: "none",
           mx: "auto",
           my: { xs: 1, md: 1.5 },
@@ -108,32 +107,32 @@ export function PublicHomePage() {
             display: "grid",
             direction: "ltr",
             gridTemplateColumns: { xs: "1fr", md: "58% 42%" },
-            minHeight: { xs: "auto", md: 205, lg: 220 },
-            height: { md: 205, lg: 220 },
+            minHeight: { xs: "auto", md: 220, lg: 230 },
+            height: "auto",
           }}
         >
           <Box
             aria-hidden="true"
             sx={{
               minWidth: 0,
-              minHeight: { xs: 190, sm: 220, md: 205, lg: 220 },
+              minHeight: { xs: 190, sm: 220, md: 220, lg: 230 },
               backgroundColor: "#E8EAF0",
               backgroundImage: 'url("/images/matchi-hero-photo.webp")',
               backgroundSize: "cover",
-              backgroundPosition: "center center",
+              backgroundPosition: { xs: "center center", md: "center 43%" },
               order: { xs: 1, md: 0 },
             }}
           />
           <Stack
             dir="rtl"
-            spacing={{ xs: 1.5, md: 2 }}
+            spacing={{ xs: 1.25, md: 1 }}
             sx={{
               minWidth: 0,
               justifyContent: "center",
               alignItems: "stretch",
               textAlign: "right",
-              px: { xs: 2, sm: 2.5, md: 2.5, lg: 3.5 },
-              py: { xs: 2, md: 1.5 },
+              px: { xs: 2, sm: 2.5, md: 2.5, lg: 3 },
+              py: { xs: 2, md: 1.25 },
               order: { xs: 2, md: 1 },
               background: "linear-gradient(135deg, #FFFFFF 0%, #EEF1FF 100%)",
             }}
@@ -142,7 +141,7 @@ export function PublicHomePage() {
               <Typography
                 component="span"
                 sx={{
-                  fontSize: { xs: 30, md: 36 },
+                  fontSize: { xs: 27, md: 29 },
                   lineHeight: 1,
                   fontWeight: 900,
                   color: "#F28A00",
@@ -154,7 +153,7 @@ export function PublicHomePage() {
               <Typography
                 component="span"
                 sx={{
-                  fontSize: { xs: 26, md: 32 },
+                  fontSize: { xs: 23, md: 25 },
                   lineHeight: 1,
                   fontWeight: 800,
                   color: "#101A55",
@@ -170,8 +169,8 @@ export function PublicHomePage() {
               component="h1"
               sx={{
                 color: "#11194F",
-                fontSize: { xs: "1.35rem", sm: "1.55rem", md: "1.55rem", lg: "1.75rem" },
-                lineHeight: 1.45,
+                fontSize: { xs: "1.2rem", sm: "1.3rem", md: "1.25rem", lg: "1.4rem" },
+                lineHeight: 1.35,
                 fontWeight: 800,
               }}
             >
@@ -181,8 +180,8 @@ export function PublicHomePage() {
               variant="body1"
               sx={{
                 color: "#343B67",
-                fontSize: { xs: "0.85rem", md: "0.9rem" },
-                lineHeight: 1.9,
+                fontSize: { xs: "0.78rem", md: "0.78rem" },
+                lineHeight: 1.55,
               }}
             >
               {t("public.hero.subhead")}
@@ -207,10 +206,11 @@ export function PublicHomePage() {
                 <Button
                   type="submit"
                   variant="contained"
-                  size="large"
+                  size="small"
                   sx={{
                     width: { xs: "100%", sm: "auto" },
-                    minWidth: { sm: 120 },
+                    minWidth: { sm: 104 },
+                    minHeight: 38,
                     borderRadius: 999,
                     px: 3,
                     backgroundColor: "#173DA8",

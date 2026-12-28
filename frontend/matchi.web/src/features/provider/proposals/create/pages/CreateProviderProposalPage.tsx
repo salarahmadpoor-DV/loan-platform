@@ -111,8 +111,8 @@ export function CreateProviderProposalPage() {
             {inboxItem ? inboxItem.title : t("provider.requests.detailTitle")}
           </Typography>
           <Typography variant="body2" color="text.secondary">
-            {t("provider.proposalCreate.body")
-            <OrderNumber value={requestId} compact />}
+            {t("provider.proposalCreate.body")}
+            <OrderNumber value={requestId} compact />
           </Typography>
           {inboxItem ? (
             <>

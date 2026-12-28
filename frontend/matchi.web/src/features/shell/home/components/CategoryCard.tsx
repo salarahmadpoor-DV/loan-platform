@@ -81,7 +81,6 @@ export function CategoryCard({ category, onSelect }: CategoryCardProps) {
             sx={{ position: "relative", zIndex: 1, width: "100%", height: "100%", objectFit: "cover" }}
           />
         </Box>
-        />
         <Stack direction="row" spacing={1} alignItems="center" sx={{ p: 1.5 }}>
           <Box
             aria-hidden

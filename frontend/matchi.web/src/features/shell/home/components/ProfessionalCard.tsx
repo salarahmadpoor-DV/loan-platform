@@ -19,9 +19,9 @@ export function ProfessionalCard({ professional, onStartRequest }: ProfessionalC
         <Stack direction="row" spacing={1.5} alignItems="center">
           <Avatar
             sx={{
-              width: 56,
-              height: 56,
-              bgcolor: "primary.main",
+              width: 64,
+              height: 64,
+              bgcolor: "secondary.main",
               color: "primary.contrastText",
               typography: "h6",
             }}

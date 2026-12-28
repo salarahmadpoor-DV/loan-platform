@@ -55,7 +55,7 @@ export function SearchBar({
         flexDirection: { xs: "column", sm: "row" },
         gap: 1,
         alignItems: "center",
-        p: { xs: 1, sm: 1.25 },
+        p: { xs: 0.75, sm: 0.75 },
         border: 1,
         borderColor: error ? "error.main" : "divider",
         borderRadius: matchiRadius.md,

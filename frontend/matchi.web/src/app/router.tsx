@@ -27,6 +27,7 @@ import { ProviderBusinessTeamPage } from "../features/provider/business/pages/Pr
 import { OwnedBusinessCatalogPage } from "../features/provider/business/pages/OwnedBusinessCatalogPage";
 import { ProviderProposalListPage } from "../features/provider/proposals/pages/ProviderProposalListPage";
 import { ProviderRequestInboxPage } from "../features/provider/requests/pages/ProviderRequestInboxPage";
+import { ProviderReviewListPage } from "../features/provider/reviews/pages/ProviderReviewListPage";
 import { ProviderRequestDetailPage } from "../features/provider/requests/pages/ProviderRequestDetailPage";
 import { CreateProviderProposalPage } from "../features/provider/proposals/create/pages/CreateProviderProposalPage";
 import { NotificationCenterPage } from "../features/notifications/pages/NotificationCenterPage";
@@ -89,6 +90,7 @@ export function AppRouter() {
             <Route path="proposals" element={<ProviderProposalListPage />} />
             <Route path="deals" element={<ProviderDealListPage />} />
             <Route path="executions" element={<ProviderExecutionListPage />} />
+            <Route path="reviews" element={<ProviderReviewListPage />} />
             <Route path="profile" element={<ProviderProfilePage />} />
             <Route path="offerings" element={<ProviderOfferingsPage />} />
             <Route path="invitations" element={<ProviderInvitationInboxPage />} />

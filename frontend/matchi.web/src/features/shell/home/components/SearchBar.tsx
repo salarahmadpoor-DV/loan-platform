@@ -53,9 +53,9 @@ export function SearchBar({
       sx={{
         display: "flex",
         flexDirection: { xs: "column", sm: "row" },
-        gap: 1.5,
-        alignItems: { sm: "flex-start" },
-        p: { xs: 1.5, sm: 2 },
+        gap: 1,
+        alignItems: "center",
+        p: { xs: 1, sm: 1.25 },
         border: 1,
         borderColor: error ? "error.main" : "divider",
         borderRadius: matchiRadius.md,
@@ -90,6 +90,7 @@ export function SearchBar({
             id={id}
             label={label}
             placeholder={placeholder}
+            size="small"
             error={Boolean(error)}
             helperText={helper}
             inputProps={{
@@ -121,8 +122,8 @@ export function SearchBar({
         sx={{
           width: { xs: "100%", sm: "auto" },
           flexShrink: 0,
-          pt: { sm: helper ? 0 : 0.5 },
-          alignSelf: { sm: "flex-start" },
+          pt: 0,
+          alignSelf: "center",
         }}
       >
         {submitSlot}

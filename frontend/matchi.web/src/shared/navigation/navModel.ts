@@ -187,19 +187,18 @@ export function buildWorkspaceDrawerNav(
         labelKey: "nav.group.work",
         icon: "deals",
         items: [
+          { to: "/provider/requests", labelKey: "nav.requests" },
           { to: "/provider/proposals", labelKey: "nav.proposals" },
           { to: "/provider/deals", labelKey: "nav.deals" },
           { to: "/provider/executions", labelKey: "nav.executions" },
+          { to: "/provider/reviews", labelKey: "nav.reviews" },
         ],
       },
       {
         id: "marketplace",
         labelKey: "nav.group.marketplace",
         icon: "marketplace",
-        items: [
-          { to: "/provider/requests", labelKey: "nav.marketplace" },
-          { to: "/provider/offerings", labelKey: "nav.offerings" },
-        ],
+        items: [{ to: "/provider/offerings", labelKey: "nav.offerings" }],
       },
       {
         id: "management",

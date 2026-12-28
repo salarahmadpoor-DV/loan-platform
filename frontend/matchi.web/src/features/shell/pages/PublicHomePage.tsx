@@ -225,8 +225,8 @@ export function PublicHomePage() {
         </Box>
       </Box>
 
-      <Container maxWidth="lg" sx={{ py: { xs: 5, md: 8 }, px: { xs: 2, sm: 3 } }}>
-        <Stack spacing={{ xs: 6, md: 8 }}>
+      <Container maxWidth="lg" sx={{ py: { xs: 3, md: 5 }, px: { xs: 2, sm: 3 } }}>
+        <Stack spacing={{ xs: 3.5, md: 5 }}>
           <Box component="section" aria-labelledby="categories">
             <SectionHeader
               id="categories"
@@ -243,6 +243,46 @@ export function PublicHomePage() {
             {categories.items.length > 0 ? (
               <CategoryGrid categories={categories.items} onSelect={selectCategory} />
             ) : null}
+          </Box>
+
+          <Box component="section" aria-labelledby="featured-professionals">
+            <SectionHeader
+              id="featured-professionals"
+              title={t("public.pros.title")}
+              subtitle={t("public.pros.subtitle")}
+            />
+            {professionals.isPending ? <LoadingState /> : null}
+            {professionals.isError ? <ErrorAlert error={professionals.error} /> : null}
+            {!professionals.isPending && (professionals.data?.length ?? 0) === 0 ? (
+              <EmptyState title={t("public.pros.empty")} />
+            ) : null}
+            {professionals.data && professionals.data.length > 0 ? (
+              <Box
+                sx={{
+                  display: "grid",
+                  gap: 2,
+                  gridTemplateColumns: { xs: "repeat(1, minmax(0, 1fr))", sm: "repeat(2, minmax(0, 1fr))", lg: "repeat(4, minmax(0, 1fr))" },
+                }}
+              >
+                {professionals.data.map((professional) => (
+                  <ProfessionalCard
+                    key={professional.id}
+                    professional={professional}
+                    onStartRequest={() => goFind()}
+                  />
+                ))}
+              </Box>
+            ) : null}
+          </Box>
+
+          <Box component="section" aria-labelledby="why-matchi">
+            <SectionHeader id="why-matchi" title={t("public.why.title")} subtitle={t("public.why.subtitle")} />
+            <TrustSection
+              items={TRUST_ITEMS.map((item) => ({
+                title: t(item.title),
+                body: t(item.body),
+              }))}
+            />
           </Box>
 
           <Box component="section" aria-labelledby="how-it-works">
@@ -268,46 +308,6 @@ export function PublicHomePage() {
                 />
               ))}
             </Box>
-          </Box>
-
-          <Box component="section" aria-labelledby="featured-professionals">
-            <SectionHeader
-              id="featured-professionals"
-              title={t("public.pros.title")}
-              subtitle={t("public.pros.subtitle")}
-            />
-            {professionals.isPending ? <LoadingState /> : null}
-            {professionals.isError ? <ErrorAlert error={professionals.error} /> : null}
-            {!professionals.isPending && (professionals.data?.length ?? 0) === 0 ? (
-              <EmptyState title={t("public.pros.empty")} />
-            ) : null}
-            {professionals.data && professionals.data.length > 0 ? (
-              <Box
-                sx={{
-                  display: "grid",
-                  gap: 2,
-                  gridTemplateColumns: { xs: "1fr", sm: "repeat(2, minmax(0, 1fr))", lg: "repeat(4, minmax(0, 1fr))" },
-                }}
-              >
-                {professionals.data.map((professional) => (
-                  <ProfessionalCard
-                    key={professional.id}
-                    professional={professional}
-                    onStartRequest={() => goFind()}
-                  />
-                ))}
-              </Box>
-            ) : null}
-          </Box>
-
-          <Box component="section" aria-labelledby="why-matchi">
-            <SectionHeader id="why-matchi" title={t("public.why.title")} subtitle={t("public.why.subtitle")} />
-            <TrustSection
-              items={TRUST_ITEMS.map((item) => ({
-                title: t(item.title),
-                body: t(item.body),
-              }))}
-            />
           </Box>
 
           <Box id="for-professionals">

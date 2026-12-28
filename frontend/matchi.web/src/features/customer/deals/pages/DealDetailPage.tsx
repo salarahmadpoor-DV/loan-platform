@@ -163,7 +163,7 @@ function DealDetailBody({ deal }: { deal: DealDetail }) {
               ) : null}
             </AppCard>
 
-            <DealExecutionSection dealId={deal.id} requestType={requestType} />
+            <DealExecutionSection dealId={deal.id} orderNumber={deal.requestId} requestType={requestType} />
 
             <DealReviewSection deal={deal} />
           </Stack>

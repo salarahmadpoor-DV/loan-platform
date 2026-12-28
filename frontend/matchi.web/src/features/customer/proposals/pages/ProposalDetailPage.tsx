@@ -4,7 +4,6 @@ import { ApiError } from "../../../../shared/api/errors";
 import { t } from "../../../../shared/i18n";
 import { buildCustomerJourney } from "../../../../shared/marketplace/customerJourney";
 import { AppCard } from "../../../../shared/ui/AppCard";
-import { EmptyState } from "../../../../shared/ui/EmptyState";
 import { ErrorAlert } from "../../../../shared/ui/ErrorAlert";
 import { JourneyTimeline } from "../../../../shared/ui/JourneyTimeline";
 import { LoadingState } from "../../../../shared/ui/LoadingState";

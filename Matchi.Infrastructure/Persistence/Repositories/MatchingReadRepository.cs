@@ -173,6 +173,7 @@ public sealed class MatchingReadRepository : IMatchingReadRepository
 
         var eligible = _context.Requests.AsNoTracking()
             .Where(request => !request.IsDeleted && request.Status == "Open")
+            .Where(request => !request.Deals.Any(deal => !deal.IsDeleted))
             .Where(request =>
                 (!request.Services.Any(service => !service.IsDeleted)
                     || _context.ProviderServices.Any(link =>

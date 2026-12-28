@@ -11,14 +11,15 @@ export function CategoryGrid({ categories, onSelect }: CategoryGridProps) {
   return (
     <Box
       sx={{
-        display: "grid",
-        gap: 2,
-        gridTemplateColumns: {
-          xs: "1fr",
-          sm: "repeat(2, minmax(0, 1fr))",
-          md: "repeat(3, minmax(0, 1fr))",
-          lg: "repeat(5, minmax(0, 1fr))",
-        },
+        display: "flex",
+        gap: 1.5,
+        overflowX: "auto",
+        pb: 1,
+        scrollSnapType: "x mandatory",
+        WebkitOverflowScrolling: "touch",
+        "& > *": { flex: "0 0 clamp(148px, 16%, 190px)", scrollSnapAlign: "start" },
+        "&::-webkit-scrollbar": { height: 6 },
+        "&::-webkit-scrollbar-thumb": { bgcolor: "divider", borderRadius: 99 },
       }}
     >
       {categories.map((category) => (

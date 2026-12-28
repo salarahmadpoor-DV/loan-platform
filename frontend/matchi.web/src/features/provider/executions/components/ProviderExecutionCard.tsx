@@ -8,6 +8,7 @@ import { ErrorAlert } from "../../../../shared/ui/ErrorAlert";
 import { t } from "../../../../shared/i18n";
 import { useState } from "react";
 import { AppCard } from "../../../../shared/ui/AppCard";
+import { OrderNumber } from "../../../../shared/ui/OrderNumber";
 import { StatusChip, type StatusTone } from "../../../../shared/ui/StatusChip";
 import type { ProviderExecution } from "../api/providerExecutionTypes";
 import { useCompleteProviderExecution, useStartProviderExecution } from "../hooks/useProviderExecutionActions";
@@ -58,20 +59,13 @@ export function ProviderExecutionCard({ execution }: ProviderExecutionCardProps)
           sx={{ flexWrap: "wrap" }}
           useFlexGap
         >
-          <Typography variant="h6">{t("deal.execution.id", { id: execution.id })}</Typography>
+          <OrderNumber value={execution.requestId} compact />
           <StatusChip
             label={providerExecutionStatusLabel(execution.status)}
             tone={executionTone(execution.status)}
           />
         </Stack>
         <Typography variant="subtitle1" fontWeight={700}>{execution.requestTitle}</Typography>
-        <Typography variant="body2" color="text.secondary">{t("request.card.id", { id: execution.requestId })}</Typography>
-        <Typography variant="body2">{t("provider.executions.deal", { id: execution.dealId })}</Typography>
-        {execution.businessId != null ? (
-          <Typography variant="body2">
-            {t("deal.execution.business", { id: execution.businessId })}
-          </Typography>
-        ) : null}
         <Stack direction="row" spacing={1} alignItems="center">
           <EventOutlinedIcon fontSize="small" color="action" />
           <Typography variant="body2">

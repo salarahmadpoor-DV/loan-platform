@@ -116,10 +116,11 @@ export function PublicHomePage() {
           <Box
             sx={{
               position: "absolute",
-              top: "50%",
+              top: "auto",
+              bottom: { xs: 12, sm: 20, md: 28, lg: 36 },
               right: { xs: 12, sm: 20, md: 28, lg: 36 },
               left: { xs: 12, sm: 20, md: "auto" },
-              transform: "translateY(-50%)",
+              transform: "none",
               width: { xs: "auto", sm: "min(620px, calc(100% - 40px))", md: 580, lg: 620 },
               maxWidth: "calc(100% - 24px)",
               boxSizing: "border-box",

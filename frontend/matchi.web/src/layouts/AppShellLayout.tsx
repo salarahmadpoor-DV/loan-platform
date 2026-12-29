@@ -146,13 +146,22 @@ export function AppShellLayout({ workspace }: AppShellLayoutProps) {
             ) : null}
           </Stack>
           <Stack spacing={0} sx={{ minWidth: 0, alignItems: "center", textAlign: "center" }}>
-            <Typography variant="subtitle1" component="p" noWrap fontWeight={700}>
-              {focused
-                ? pathname.startsWith("/provider/")
+            {focused ? (
+              <Typography variant="subtitle1" component="p" noWrap fontWeight={700}>
+                {pathname.startsWith("/provider/")
                   ? t("provider.proposalCreate.title")
-                  : t("request.create.pageTitle")
-                : t("app.name")}
-            </Typography>
+                  : t("request.create.pageTitle")}
+              </Typography>
+            ) : (
+              <Stack direction="row" spacing={0} alignItems="center" justifyContent="center" aria-label="Matchi">
+                <Typography component="span" sx={{ fontSize: 23, fontWeight: 900, letterSpacing: -0.8, color: "primary.main" }}>
+                  Mat
+                </Typography>
+                <Typography component="span" sx={{ fontSize: 23, fontWeight: 900, letterSpacing: -0.8, color: "secondary.main" }}>
+                  chi
+                </Typography>
+              </Stack>
+            )}
             {!focused ? (
               <Typography
                 variant="caption"

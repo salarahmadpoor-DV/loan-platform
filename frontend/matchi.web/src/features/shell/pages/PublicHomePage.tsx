@@ -83,7 +83,7 @@ export function PublicHomePage() {
     <Box sx={{ overflowX: "hidden" }}>
       <Box
         component="section"
-        aria-labelledby="home-hero-heading"
+        aria-label="جستجوی خدمات"
         sx={{
           width: "100%",
           maxWidth: 1200,
@@ -98,28 +98,14 @@ export function PublicHomePage() {
             overflow: "hidden",
             borderRadius: { xs: 2.5, md: 3.5 },
             position: "relative",
-            border: "1px solid",
-            borderColor: "#DCE2F2",
-            boxShadow: "0 0 0 4px rgba(227, 231, 244, 0.72), 0 12px 34px rgba(24, 39, 90, 0.10)",
-            backgroundColor: "#F7F8FD",
-            "&::after": {
-              content: '""',
-              position: "absolute",
-              inset: 7,
-              border: "1px solid rgba(255, 255, 255, 0.9)",
-              borderRadius: "inherit",
-              pointerEvents: "none",
-              zIndex: 2,
-            },
+            border: 0,
+            boxShadow: "0 12px 34px rgba(24, 39, 90, 0.10)",
+            backgroundColor: "transparent",
           }}
         >
         <Box
           sx={{
             position: "relative",
-            display: "flex",
-            direction: "ltr",
-            alignItems: "center",
-            justifyContent: "flex-start",
             minHeight: { xs: 460, sm: 420, md: 400, lg: 430 },
             backgroundImage: 'url("/matchi-hero-photo.webp")',
             backgroundSize: "cover",
@@ -127,138 +113,64 @@ export function PublicHomePage() {
             backgroundRepeat: "no-repeat",
           }}
         >
-          <Stack
-            dir="rtl"
-            spacing={{ xs: 1.5, md: 1.5 }}
+          <Box
             sx={{
-              position: "relative",
-              zIndex: 1,
-              flex: "0 1 680px",
-              width: "100%",
-              maxWidth: { xs: "100%", md: 680 },
-              ml: "auto",
-              mr: { xs: 0, md: 3, lg: 4 },
-              my: { xs: 2, md: 3 },
-              justifyContent: "center",
-              alignItems: "stretch",
-              textAlign: "right",
-              px: { xs: 2.5, sm: 3, md: 3.5 },
-              py: { xs: 2.5, md: 3 },
-              color: "#17234F",
-              backgroundColor: "rgba(255,255,255,0.94)",
-              border: "1px solid rgba(255,255,255,0.96)",
+              position: "absolute",
+              top: "50%",
+              right: { xs: 12, sm: 20, md: 28, lg: 36 },
+              left: { xs: 12, sm: 20, md: "auto" },
+              transform: "translateY(-50%)",
+              width: { xs: "auto", sm: "min(620px, calc(100% - 40px))", md: 580, lg: 620 },
+              maxWidth: "calc(100% - 24px)",
+              boxSizing: "border-box",
+              p: { xs: 1, sm: 1.25 },
               borderRadius: { xs: 2.5, md: 3 },
-              boxShadow: "0 18px 48px rgba(13, 27, 68, 0.22)",
-              backdropFilter: "blur(8px)",
+              backgroundColor: "rgba(255,255,255,0.97)",
+              border: "1px solid rgba(255,255,255,0.98)",
+              boxShadow: "0 14px 38px rgba(13, 27, 68, 0.20)",
             }}
           >
-            <Stack direction="row" spacing={1} alignItems="center" justifyContent="flex-start">
-              <Typography
-                component="span"
-                sx={{
-                  fontSize: { xs: 29, md: 34 },
-                  lineHeight: 1,
-                  fontWeight: 900,
-                  color: "#E88713",
-                  letterSpacing: "-0.08em",
-                }}
-              >
-                M
-              </Typography>
-              <Typography
-                component="span"
-                sx={{
-                  fontSize: { xs: 25, md: 29 },
-                  lineHeight: 1,
-                  fontWeight: 800,
-                  color: "#17234F",
-                  letterSpacing: "-0.04em",
-                }}
-              >
-                Matchi
-              </Typography>
-            </Stack>
-            <Typography
-              id="home-hero-heading"
-              variant="h1"
-              component="h1"
-              sx={{
-                color: "#17234F",
-                fontSize: { xs: "1.45rem", sm: "1.7rem", md: "1.8rem", lg: "2rem" },
-                lineHeight: 1.4,
-                fontWeight: 900,
-              }}
-            >
-              {t("public.hero.headline")}
-            </Typography>
-            <Typography
-              variant="body1"
-              sx={{
-                color: "#4A5577",
-                fontSize: { xs: "0.9rem", md: "0.98rem" },
-                lineHeight: 1.75,
-                maxWidth: 620,
-              }}
-            >
-              {t("public.hero.subhead")}
-            </Typography>
-            <Box
-              sx={{
-                mt: 0.5,
-                p: { xs: 1, sm: 1.1 },
-                borderRadius: 2.5,
-                backgroundColor: "#FFFFFF",
-                border: "1px solid #DCE3F2",
-                boxShadow: "0 6px 20px rgba(24, 45, 100, 0.09)",
-                "&:focus-within": {
-                  borderColor: "#5274D8",
-                  boxShadow: "0 0 0 3px rgba(49, 88, 190, 0.12)",
-                },
-              }}
-            >
-              <SearchBar
-                id="home-service-search"
-                label={t("public.hero.searchLabel")}
-                placeholder={t("public.hero.searchPlaceholder")}
-                value={query}
-                onChange={(value) => {
-                  setQuery(value);
-                  if (searchError) {
-                    setSearchError(undefined);
-                  }
-                }}
-                onSubmit={submitSearch}
-                suggestions={suggestions}
-                loading={catalog.isPending}
-                catalogError={catalog.isError}
-                error={searchError}
-                submitSlot={
-                  <Button
-                    type="submit"
-                    variant="contained"
-                    size="small"
-                    sx={{
-                      width: { xs: "100%", sm: "auto" },
-                      minWidth: { sm: 116 },
-                      minHeight: 42,
-                      borderRadius: 2.5,
-                      px: 3,
-                      fontWeight: 800,
-                      background: "linear-gradient(135deg, #214CCB 0%, #142F91 100%)",
-                      boxShadow: "0 5px 14px rgba(23, 61, 168, 0.20)",
-                      "&:hover": {
-                        background: "linear-gradient(135deg, #193FAF 0%, #102777 100%)",
-                      },
-                    }}
-                  >
-                    {t("public.hero.findService")}
-                  </Button>
+            <SearchBar
+              id="home-service-search"
+              label={t("public.hero.searchLabel")}
+              placeholder={t("public.hero.searchPlaceholder")}
+              value={query}
+              onChange={(value) => {
+                setQuery(value);
+                if (searchError) {
+                  setSearchError(undefined);
                 }
-              />
-            </Box>
-          </Stack>
-        </Box>
-        </Box>
+              }}
+              onSubmit={submitSearch}
+              suggestions={suggestions}
+              loading={catalog.isPending}
+              catalogError={catalog.isError}
+              error={searchError}
+              submitSlot={
+                <Button
+                  type="submit"
+                  variant="contained"
+                  size="small"
+                  sx={{
+                    width: { xs: "100%", sm: "auto" },
+                    minWidth: { sm: 116 },
+                    minHeight: 42,
+                    borderRadius: 2.5,
+                    px: 3,
+                    fontWeight: 800,
+                    background: "linear-gradient(135deg, #214CCB 0%, #142F91 100%)",
+                    boxShadow: "0 5px 14px rgba(23, 61, 168, 0.20)",
+                    "&:hover": {
+                      background: "linear-gradient(135deg, #193FAF 0%, #102777 100%)",
+                    },
+                  }}
+                >
+                  {t("public.hero.findService")}
+                </Button>
+              }
+            />
+          </Box>
+        </Box>        </Box>
       </Box>
 
       <Container maxWidth="lg" sx={{ py: { xs: 3, md: 5 }, px: { xs: 2, sm: 3 } }}>

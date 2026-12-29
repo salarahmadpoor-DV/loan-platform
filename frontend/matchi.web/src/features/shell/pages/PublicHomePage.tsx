@@ -86,10 +86,11 @@ export function PublicHomePage() {
         aria-labelledby="home-hero-heading"
         sx={{
           width: "100%",
-          maxWidth: "none",
+          maxWidth: 1200,
+          boxSizing: "border-box",
           mx: "auto",
           my: { xs: 1, md: 1.5 },
-          px: { xs: 1, sm: 1.5, md: 2 },
+          px: { xs: 2, sm: 3 },
         }}
       >
         <Box
@@ -116,41 +117,39 @@ export function PublicHomePage() {
           sx={{
             position: "relative",
             display: "flex",
+            direction: "ltr",
             alignItems: "center",
-            justifyContent: "flex-end",
-            minHeight: { xs: 390, sm: 350, md: 290, lg: 320 },
-            backgroundImage:
-              'linear-gradient(90deg, rgba(8, 18, 54, 0.18) 0%, rgba(8, 18, 54, 0.48) 42%, rgba(8, 18, 54, 0.82) 100%), url("/matchi-hero-photo.webp")',
+            justifyContent: "flex-start",
+            minHeight: { xs: 460, sm: 420, md: 400, lg: 430 },
+            backgroundImage: 'url("/matchi-hero-photo.webp")',
             backgroundSize: "cover",
             backgroundPosition: { xs: "center center", md: "center 46%" },
             backgroundRepeat: "no-repeat",
-            isolation: "isolate",
-            "&::before": {
-              content: '""',
-              position: "absolute",
-              inset: 0,
-              background:
-                "linear-gradient(0deg, rgba(7, 17, 49, 0.24), transparent 58%)",
-              zIndex: -1,
-            },
           }}
         >
           <Stack
             dir="rtl"
-            spacing={{ xs: 1.5, md: 1.25 }}
+            spacing={{ xs: 1.5, md: 1.5 }}
             sx={{
               position: "relative",
               zIndex: 1,
+              flex: "0 1 680px",
               width: "100%",
-              maxWidth: { xs: "100%", md: 690 },
-              mr: { xs: 0, md: 3, lg: 5 },
-              ml: { xs: 0, md: "auto" },
+              maxWidth: { xs: "100%", md: 680 },
+              ml: "auto",
+              mr: { xs: 0, md: 3, lg: 4 },
+              my: { xs: 2, md: 3 },
               justifyContent: "center",
               alignItems: "stretch",
               textAlign: "right",
-              px: { xs: 3, sm: 4, md: 3, lg: 4 },
-              py: { xs: 3.5, md: 2.5 },
-              color: "#FFFFFF",
+              px: { xs: 2.5, sm: 3, md: 3.5 },
+              py: { xs: 2.5, md: 3 },
+              color: "#17234F",
+              backgroundColor: "rgba(255,255,255,0.94)",
+              border: "1px solid rgba(255,255,255,0.96)",
+              borderRadius: { xs: 2.5, md: 3 },
+              boxShadow: "0 18px 48px rgba(13, 27, 68, 0.22)",
+              backdropFilter: "blur(8px)",
             }}
           >
             <Stack direction="row" spacing={1} alignItems="center" justifyContent="flex-start">
@@ -160,9 +159,8 @@ export function PublicHomePage() {
                   fontSize: { xs: 29, md: 34 },
                   lineHeight: 1,
                   fontWeight: 900,
-                  color: "#FFB13B",
+                  color: "#E88713",
                   letterSpacing: "-0.08em",
-                  textShadow: "0 2px 12px rgba(0,0,0,0.22)",
                 }}
               >
                 M
@@ -173,9 +171,8 @@ export function PublicHomePage() {
                   fontSize: { xs: 25, md: 29 },
                   lineHeight: 1,
                   fontWeight: 800,
-                  color: "#FFFFFF",
+                  color: "#17234F",
                   letterSpacing: "-0.04em",
-                  textShadow: "0 2px 12px rgba(0,0,0,0.22)",
                 }}
               >
                 Matchi
@@ -186,11 +183,10 @@ export function PublicHomePage() {
               variant="h1"
               component="h1"
               sx={{
-                color: "#FFFFFF",
+                color: "#17234F",
                 fontSize: { xs: "1.45rem", sm: "1.7rem", md: "1.8rem", lg: "2rem" },
-                lineHeight: 1.35,
+                lineHeight: 1.4,
                 fontWeight: 900,
-                textShadow: "0 2px 18px rgba(0,0,0,0.35)",
               }}
             >
               {t("public.hero.headline")}
@@ -198,11 +194,10 @@ export function PublicHomePage() {
             <Typography
               variant="body1"
               sx={{
-                color: "rgba(255,255,255,0.92)",
+                color: "#4A5577",
                 fontSize: { xs: "0.9rem", md: "0.98rem" },
-                lineHeight: 1.7,
+                lineHeight: 1.75,
                 maxWidth: 620,
-                textShadow: "0 1px 10px rgba(0,0,0,0.3)",
               }}
             >
               {t("public.hero.subhead")}
@@ -211,13 +206,13 @@ export function PublicHomePage() {
               sx={{
                 mt: 0.5,
                 p: { xs: 1, sm: 1.1 },
-                borderRadius: 3,
-                backgroundColor: "rgba(255,255,255,0.94)",
-                border: "1px solid rgba(255,255,255,0.72)",
-                boxShadow: "0 12px 32px rgba(5, 14, 45, 0.24)",
-                backdropFilter: "blur(12px)",
+                borderRadius: 2.5,
+                backgroundColor: "#FFFFFF",
+                border: "1px solid #DCE3F2",
+                boxShadow: "0 6px 20px rgba(24, 45, 100, 0.09)",
                 "&:focus-within": {
-                  boxShadow: "0 0 0 3px rgba(255,255,255,0.28), 0 12px 32px rgba(5, 14, 45, 0.28)",
+                  borderColor: "#5274D8",
+                  boxShadow: "0 0 0 3px rgba(49, 88, 190, 0.12)",
                 },
               }}
             >
@@ -250,7 +245,7 @@ export function PublicHomePage() {
                       px: 3,
                       fontWeight: 800,
                       background: "linear-gradient(135deg, #214CCB 0%, #142F91 100%)",
-                      boxShadow: "0 5px 14px rgba(23, 61, 168, 0.24)",
+                      boxShadow: "0 5px 14px rgba(23, 61, 168, 0.20)",
                       "&:hover": {
                         background: "linear-gradient(135deg, #193FAF 0%, #102777 100%)",
                       },
@@ -262,8 +257,7 @@ export function PublicHomePage() {
               />
             </Box>
           </Stack>
-        </Box>
-        </Box>
+        </Box>        </Box>
       </Box>
 
       <Container maxWidth="lg" sx={{ py: { xs: 3, md: 5 }, px: { xs: 2, sm: 3 } }}>

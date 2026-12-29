@@ -16,6 +16,7 @@ import { useTheme } from "@mui/material/styles";
 import { useMemo, useState, type MouseEvent } from "react";
 import { Outlet, useLocation, useNavigate } from "react-router-dom";
 import { t, getLocale } from "../shared/i18n";
+import { matchiColors } from "../app/designTokens";
 import { changeAppLocale } from "../shared/i18n/LocaleProvider";
 import { useAuth } from "../shared/auth/AuthProvider";
 import { useWorkspaceAccess } from "../shared/auth/useWorkspaceAccess";
@@ -153,11 +154,11 @@ export function AppShellLayout({ workspace }: AppShellLayoutProps) {
                   : t("request.create.pageTitle")}
               </Typography>
             ) : (
-              <Stack direction="row" spacing={0} alignItems="center" justifyContent="center" aria-label="Matchi">
+              <Stack direction="row" spacing={0} alignItems="center" justifyContent="center" dir="ltr" aria-label="Matchi">
                 <Typography component="span" sx={{ fontSize: 23, fontWeight: 900, letterSpacing: -0.8, color: "primary.main" }}>
                   Mat
                 </Typography>
-                <Typography component="span" sx={{ fontSize: 23, fontWeight: 900, letterSpacing: -0.8, color: "secondary.main" }}>
+                <Typography component="span" sx={{ fontSize: 23, fontWeight: 900, letterSpacing: -0.8, color: matchiColors.brandBrick }}>
                   chi
                 </Typography>
               </Stack>

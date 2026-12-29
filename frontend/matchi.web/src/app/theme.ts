@@ -229,6 +229,15 @@ export function createAppTheme(locale: Locale = DEFAULT_LOCALE) {
               padding: 20,
               "&:last-child": { paddingBottom: 20 },
             },
+            // Reveal truncated card text while the user hovers the card content.
+            "&:hover .MuiTypography-root": {
+              display: "block",
+              overflow: "visible",
+              textOverflow: "clip",
+              whiteSpace: "normal",
+              WebkitLineClamp: "unset",
+              overflowWrap: "anywhere",
+            },
           },
         },
       },

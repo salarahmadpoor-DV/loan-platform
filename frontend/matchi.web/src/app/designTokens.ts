@@ -9,6 +9,7 @@ export const matchiColors = {
   secondary: "#14B8A6",
   secondaryDark: "#0F766E",
   secondaryLight: "#5EEAD4",
+  brandBrick: "#C56A4A",
   background: "#F8FAFC",
   surface: "#FFFFFF",
   text: "#0F172A",

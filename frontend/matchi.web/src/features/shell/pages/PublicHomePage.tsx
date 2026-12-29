@@ -257,7 +257,8 @@ export function PublicHomePage() {
               />
             </Box>
           </Stack>
-        </Box>        </Box>
+        </Box>
+        </Box>
       </Box>
 
       <Container maxWidth="lg" sx={{ py: { xs: 3, md: 5 }, px: { xs: 2, sm: 3 } }}>

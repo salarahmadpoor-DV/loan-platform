@@ -96,10 +96,20 @@ export function PublicHomePage() {
           sx={{
             overflow: "hidden",
             borderRadius: { xs: 2.5, md: 3.5 },
+            position: "relative",
             border: "1px solid",
-            borderColor: "#E3E7F4",
-            boxShadow: "0 12px 34px rgba(24, 39, 90, 0.10)",
+            borderColor: "#DCE2F2",
+            boxShadow: "0 0 0 4px rgba(227, 231, 244, 0.72), 0 12px 34px rgba(24, 39, 90, 0.10)",
             backgroundColor: "#F7F8FD",
+            "&::after": {
+              content: '""',
+              position: "absolute",
+              inset: 7,
+              border: "1px solid rgba(255, 255, 255, 0.9)",
+              borderRadius: "inherit",
+              pointerEvents: "none",
+              zIndex: 2,
+            },
           }}
         >
         <Box
@@ -107,7 +117,7 @@ export function PublicHomePage() {
             display: "grid",
             direction: "ltr",
             gridTemplateColumns: { xs: "1fr", md: "55% 45%" },
-            minHeight: { xs: "auto", md: 290, lg: 320 },
+            minHeight: { xs: "auto", md: 250, lg: 280 },
             height: "auto",
           }}
         >
@@ -115,7 +125,7 @@ export function PublicHomePage() {
             aria-hidden="true"
             sx={{
               minWidth: 0,
-              minHeight: { xs: 220, sm: 250, md: 290, lg: 320 },
+              minHeight: { xs: 210, sm: 230, md: 250, lg: 280 },
               backgroundColor: "#E8EAF0",
               backgroundImage: 'url("/matchi-hero-photo.webp")',
               backgroundSize: "cover",

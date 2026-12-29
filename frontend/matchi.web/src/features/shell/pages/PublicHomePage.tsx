@@ -114,37 +114,43 @@ export function PublicHomePage() {
         >
         <Box
           sx={{
-            display: "grid",
-            direction: "ltr",
-            gridTemplateColumns: { xs: "1fr", md: "55% 45%" },
-            minHeight: { xs: "auto", md: 250, lg: 280 },
-            height: "auto",
+            position: "relative",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "flex-end",
+            minHeight: { xs: 390, sm: 350, md: 290, lg: 320 },
+            backgroundImage:
+              'linear-gradient(90deg, rgba(8, 18, 54, 0.18) 0%, rgba(8, 18, 54, 0.48) 42%, rgba(8, 18, 54, 0.82) 100%), url("/matchi-hero-photo.webp")',
+            backgroundSize: "cover",
+            backgroundPosition: { xs: "center center", md: "center 46%" },
+            backgroundRepeat: "no-repeat",
+            isolation: "isolate",
+            "&::before": {
+              content: '""',
+              position: "absolute",
+              inset: 0,
+              background:
+                "linear-gradient(0deg, rgba(7, 17, 49, 0.24), transparent 58%)",
+              zIndex: -1,
+            },
           }}
         >
-          <Box
-            aria-hidden="true"
-            sx={{
-              minWidth: 0,
-              minHeight: { xs: 210, sm: 230, md: 250, lg: 280 },
-              backgroundColor: "#E8EAF0",
-              backgroundImage: 'url("/matchi-hero-photo.webp")',
-              backgroundSize: "cover",
-              backgroundPosition: { xs: "center center", md: "center 46%" },
-              order: { xs: 1, md: 0 },
-            }}
-          />
           <Stack
             dir="rtl"
-            spacing={{ xs: 1.25, md: 1 }}
+            spacing={{ xs: 1.5, md: 1.25 }}
             sx={{
-              minWidth: 0,
+              position: "relative",
+              zIndex: 1,
+              width: "100%",
+              maxWidth: { xs: "100%", md: 690 },
+              mr: { xs: 0, md: 3, lg: 5 },
+              ml: { xs: 0, md: "auto" },
               justifyContent: "center",
               alignItems: "stretch",
               textAlign: "right",
-              px: { xs: 2, sm: 2.5, md: 2.5, lg: 3 },
-              py: { xs: 2, md: 1.25 },
-              order: { xs: 2, md: 1 },
-              background: "linear-gradient(135deg, #FFFFFF 0%, #EEF1FF 100%)",
+              px: { xs: 3, sm: 4, md: 3, lg: 4 },
+              py: { xs: 3.5, md: 2.5 },
+              color: "#FFFFFF",
             }}
           >
             <Stack direction="row" spacing={1} alignItems="center" justifyContent="flex-start">
@@ -154,8 +160,9 @@ export function PublicHomePage() {
                   fontSize: { xs: 29, md: 34 },
                   lineHeight: 1,
                   fontWeight: 900,
-                  color: "#F28A00",
+                  color: "#FFB13B",
                   letterSpacing: "-0.08em",
+                  textShadow: "0 2px 12px rgba(0,0,0,0.22)",
                 }}
               >
                 M
@@ -166,8 +173,9 @@ export function PublicHomePage() {
                   fontSize: { xs: 25, md: 29 },
                   lineHeight: 1,
                   fontWeight: 800,
-                  color: "#101A55",
+                  color: "#FFFFFF",
                   letterSpacing: "-0.04em",
+                  textShadow: "0 2px 12px rgba(0,0,0,0.22)",
                 }}
               >
                 Matchi
@@ -178,10 +186,11 @@ export function PublicHomePage() {
               variant="h1"
               component="h1"
               sx={{
-                color: "#11194F",
-                fontSize: { xs: "1.25rem", sm: "1.4rem", md: "1.5rem", lg: "1.65rem" },
+                color: "#FFFFFF",
+                fontSize: { xs: "1.45rem", sm: "1.7rem", md: "1.8rem", lg: "2rem" },
                 lineHeight: 1.35,
-                fontWeight: 800,
+                fontWeight: 900,
+                textShadow: "0 2px 18px rgba(0,0,0,0.35)",
               }}
             >
               {t("public.hero.headline")}
@@ -189,48 +198,69 @@ export function PublicHomePage() {
             <Typography
               variant="body1"
               sx={{
-                color: "#343B67",
-                fontSize: { xs: "0.82rem", md: "0.9rem" },
-                lineHeight: 1.55,
+                color: "rgba(255,255,255,0.92)",
+                fontSize: { xs: "0.9rem", md: "0.98rem" },
+                lineHeight: 1.7,
+                maxWidth: 620,
+                textShadow: "0 1px 10px rgba(0,0,0,0.3)",
               }}
             >
               {t("public.hero.subhead")}
             </Typography>
-            <SearchBar
-              id="home-service-search"
-              label={t("public.hero.searchLabel")}
-              placeholder={t("public.hero.searchPlaceholder")}
-              value={query}
-              onChange={(value) => {
-                setQuery(value);
-                if (searchError) {
-                  setSearchError(undefined);
-                }
+            <Box
+              sx={{
+                mt: 0.5,
+                p: { xs: 1, sm: 1.1 },
+                borderRadius: 3,
+                backgroundColor: "rgba(255,255,255,0.94)",
+                border: "1px solid rgba(255,255,255,0.72)",
+                boxShadow: "0 12px 32px rgba(5, 14, 45, 0.24)",
+                backdropFilter: "blur(12px)",
+                "&:focus-within": {
+                  boxShadow: "0 0 0 3px rgba(255,255,255,0.28), 0 12px 32px rgba(5, 14, 45, 0.28)",
+                },
               }}
-              onSubmit={submitSearch}
-              suggestions={suggestions}
-              loading={catalog.isPending}
-              catalogError={catalog.isError}
-              error={searchError}
-              submitSlot={
-                <Button
-                  type="submit"
-                  variant="contained"
-                  size="small"
-                  sx={{
-                    width: { xs: "100%", sm: "auto" },
-                    minWidth: { sm: 104 },
-                    minHeight: 38,
-                    borderRadius: 999,
-                    px: 3,
-                    backgroundColor: "#173DA8",
-                    "&:hover": { backgroundColor: "#102F88" },
-                  }}
-                >
-                  {t("public.hero.findService")}
-                </Button>
-              }
-            />
+            >
+              <SearchBar
+                id="home-service-search"
+                label={t("public.hero.searchLabel")}
+                placeholder={t("public.hero.searchPlaceholder")}
+                value={query}
+                onChange={(value) => {
+                  setQuery(value);
+                  if (searchError) {
+                    setSearchError(undefined);
+                  }
+                }}
+                onSubmit={submitSearch}
+                suggestions={suggestions}
+                loading={catalog.isPending}
+                catalogError={catalog.isError}
+                error={searchError}
+                submitSlot={
+                  <Button
+                    type="submit"
+                    variant="contained"
+                    size="small"
+                    sx={{
+                      width: { xs: "100%", sm: "auto" },
+                      minWidth: { sm: 116 },
+                      minHeight: 42,
+                      borderRadius: 2.5,
+                      px: 3,
+                      fontWeight: 800,
+                      background: "linear-gradient(135deg, #214CCB 0%, #142F91 100%)",
+                      boxShadow: "0 5px 14px rgba(23, 61, 168, 0.24)",
+                      "&:hover": {
+                        background: "linear-gradient(135deg, #193FAF 0%, #102777 100%)",
+                      },
+                    }}
+                  >
+                    {t("public.hero.findService")}
+                  </Button>
+                }
+              />
+            </Box>
           </Stack>
         </Box>
         </Box>

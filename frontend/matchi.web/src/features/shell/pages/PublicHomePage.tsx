@@ -1,4 +1,4 @@
-import { Box, Button, Container, Stack, Typography } from "@mui/material";
+import { Box, Button, Container, Stack } from "@mui/material";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { usePublicEntry } from "../../auth/PublicEntryContext";
@@ -170,7 +170,8 @@ export function PublicHomePage() {
               }
             />
           </Box>
-        </Box>        </Box>
+        </Box>
+        </Box>
       </Box>
 
       <Container maxWidth="lg" sx={{ py: { xs: 3, md: 5 }, px: { xs: 2, sm: 3 } }}>

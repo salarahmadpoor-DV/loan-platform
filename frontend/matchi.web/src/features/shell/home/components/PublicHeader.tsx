@@ -183,30 +183,7 @@ export function PublicHeader() {
               >
                 <MenuIcon aria-hidden />
               </IconButton>
-            ) : (
-              <Stack
-                component={RouterLink}
-                to="/"
-                direction="row"
-                spacing={1}
-                alignItems="center"
-                sx={{ color: "inherit", textDecoration: "none", minWidth: 0 }}
-              >
-                <Box
-                  aria-hidden
-                  sx={{
-                    width: 28,
-                    height: 28,
-                    borderRadius: 1,
-                    bgcolor: "primary.main",
-                    flexShrink: 0,
-                  }}
-                />
-                <Typography variant="h6" component="span" noWrap sx={{ fontWeight: 700 }}>
-                  {t("app.name")}
-                </Typography>
-              </Stack>
-            )}
+            ) : null}
           </Stack>
           {compactNav ? (
             <Stack
@@ -218,24 +195,45 @@ export function PublicHeader() {
               justifyContent="center"
               sx={{ color: "inherit", textDecoration: "none", minWidth: 0 }}
             >
-              <Typography variant="subtitle1" component="span" noWrap fontWeight={700}>
-                {t("app.name")}
+              <Typography component="span" noWrap sx={{ fontSize: 23, fontWeight: 900, letterSpacing: -0.8, color: "primary.main" }}>
+                Mat<Typography component="span" sx={{ display: "inline", fontSize: "inherit", fontWeight: "inherit", color: "secondary.main" }}>chi</Typography>
               </Typography>
             </Stack>
           ) : (
             <Stack
-              direction="row"
-              spacing={0.5}
-              sx={{ minWidth: 0, justifyContent: "flex-start" }}
-              style={{ flexDirection: "row" }}
-              component="nav"
-              aria-label={t("public.nav.findServices")}
+              spacing={0.25}
+              alignItems="center"
+              justifyContent="center"
+              sx={{ minWidth: 0 }}
             >
-              {NAV_LINKS.map((link) => (
-                <Button key={link.hash} color="inherit" onClick={() => goSection(link.hash)}>
-                  {t(link.labelKey)}
-                </Button>
-              ))}
+              <Stack
+                component={RouterLink}
+                to="/"
+                direction="row"
+                spacing={0}
+                alignItems="center"
+                sx={{ color: "inherit", textDecoration: "none", lineHeight: 1 }}
+                aria-label="Matchi"
+              >
+                <Typography component="span" sx={{ fontSize: 26, fontWeight: 900, letterSpacing: -1, color: "primary.main" }}>
+                  Mat
+                </Typography>
+                <Typography component="span" sx={{ fontSize: 26, fontWeight: 900, letterSpacing: -1, color: "secondary.main" }}>
+                  chi
+                </Typography>
+              </Stack>
+              <Stack
+                direction="row"
+                spacing={0.5}
+                component="nav"
+                aria-label={t("public.nav.findServices")}
+              >
+                {NAV_LINKS.map((link) => (
+                  <Button key={link.hash} color="inherit" size="small" onClick={() => goSection(link.hash)}>
+                    {t(link.labelKey)}
+                  </Button>
+                ))}
+              </Stack>
             </Stack>
           )}
           <Stack
@@ -332,11 +330,10 @@ export function PublicHeader() {
           }}
         >
           <Typography
-            variant="subtitle1"
-            fontWeight={700}
-            sx={{ px: 2, mb: 0.5, textAlign: "right" }}
+            component="div"
+            sx={{ px: 2, mb: 0.5, textAlign: "right", fontSize: 22, fontWeight: 900, letterSpacing: -0.7 }}
           >
-            {t("app.name")}
+            <Box component="span" sx={{ color: "primary.main" }}>Mat</Box><Box component="span" sx={{ color: "secondary.main" }}>chi</Box>
           </Typography>
           {isAuthenticated ? (
             <Typography

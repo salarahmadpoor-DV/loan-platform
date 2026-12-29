@@ -124,8 +124,8 @@ export function PublicHomePage() {
               width: { xs: "auto", sm: "min(620px, calc(100% - 40px))", md: 580, lg: 620 },
               "@media (min-width: 1200px)": {
                 bottom: "20px",
-                left: "400px",
-                right: "auto",
+                insetInlineEnd: "400px",
+                insetInlineStart: "auto",
                 width: "620px",
               },
               maxWidth: "calc(100% - 24px)",

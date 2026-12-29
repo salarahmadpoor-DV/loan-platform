@@ -18,7 +18,7 @@ import {
 import { useTheme } from "@mui/material/styles";
 import { useEffect, useId, useState, type MouseEvent } from "react";
 import { Link as RouterLink, useLocation, useNavigate } from "react-router-dom";
-import { matchiShadows } from "../../../../app/designTokens";
+import { matchiColors, matchiShadows } from "../../../../app/designTokens";
 import { useAuth } from "../../../../shared/auth/AuthProvider";
 import { useWorkspaceAccess } from "../../../../shared/auth/useWorkspaceAccess";
 import { getLocale, t } from "../../../../shared/i18n";
@@ -190,49 +190,55 @@ export function PublicHeader() {
               component={RouterLink}
               to="/"
               direction="row"
-              spacing={1}
+              spacing={0}
               alignItems="center"
               justifyContent="center"
+              dir="ltr"
+              aria-label="Matchi"
               sx={{ color: "inherit", textDecoration: "none", minWidth: 0 }}
             >
               <Typography component="span" noWrap sx={{ fontSize: 23, fontWeight: 900, letterSpacing: -0.8, color: "primary.main" }}>
-                Mat<Typography component="span" sx={{ display: "inline", fontSize: "inherit", fontWeight: "inherit", color: "secondary.main" }}>chi</Typography>
+                Matchi
               </Typography>
             </Stack>
           ) : (
             <Stack
-              spacing={0.25}
+              direction="row"
+              dir="rtl"
+              spacing={2}
               alignItems="center"
               justifyContent="center"
               sx={{ minWidth: 0 }}
             >
               <Stack
-                component={RouterLink}
-                to="/"
-                direction="row"
-                spacing={0}
-                alignItems="center"
-                sx={{ color: "inherit", textDecoration: "none", lineHeight: 1 }}
-                aria-label="Matchi"
-              >
-                <Typography component="span" sx={{ fontSize: 26, fontWeight: 900, letterSpacing: -1, color: "primary.main" }}>
-                  Mat
-                </Typography>
-                <Typography component="span" sx={{ fontSize: 26, fontWeight: 900, letterSpacing: -1, color: "secondary.main" }}>
-                  chi
-                </Typography>
-              </Stack>
-              <Stack
                 direction="row"
                 spacing={0.5}
                 component="nav"
                 aria-label={t("public.nav.findServices")}
+                sx={{ alignItems: "center" }}
               >
                 {NAV_LINKS.map((link) => (
                   <Button key={link.hash} color="inherit" size="small" onClick={() => goSection(link.hash)}>
                     {t(link.labelKey)}
                   </Button>
                 ))}
+              </Stack>
+              <Stack
+                component={RouterLink}
+                to="/"
+                direction="row"
+                spacing={0}
+                alignItems="center"
+                dir="ltr"
+                sx={{ color: "inherit", textDecoration: "none", lineHeight: 1, flexShrink: 0 }}
+                aria-label="Matchi"
+              >
+                <Typography component="span" sx={{ fontSize: 26, fontWeight: 900, letterSpacing: -1, color: "primary.main" }}>
+                  Mat
+                </Typography>
+                <Typography component="span" sx={{ fontSize: 26, fontWeight: 900, letterSpacing: -1, color: matchiColors.brandBrick }}>
+                  chi
+                </Typography>
               </Stack>
             </Stack>
           )}
@@ -333,7 +339,7 @@ export function PublicHeader() {
             component="div"
             sx={{ px: 2, mb: 0.5, textAlign: "right", fontSize: 22, fontWeight: 900, letterSpacing: -0.7 }}
           >
-            <Box component="span" sx={{ color: "primary.main" }}>Mat</Box><Box component="span" sx={{ color: "secondary.main" }}>chi</Box>
+            <Box component="span" dir="ltr" sx={{ display: "inline-flex", color: "primary.main" }}>Mat</Box><Box component="span" dir="ltr" sx={{ display: "inline-flex", color: matchiColors.brandBrick }}>chi</Box>
           </Typography>
           {isAuthenticated ? (
             <Typography

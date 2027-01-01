@@ -27,7 +27,7 @@ public static class InfrastructureServiceCollectionExtensions
         });
 
         services.AddSingleton<IJwtTokenService, JwtTokenService>();
-        services.AddSingleton<ISuperAdminConfiguration, SuperAdminConfiguration>();
+        services.AddScoped<ISuperAdminProvisioningService, SuperAdminProvisioningService>();
         services.AddSingleton(TimeProvider.System);
         services.AddSingleton<IOtpService>(sp =>
         {

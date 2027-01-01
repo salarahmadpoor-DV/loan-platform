@@ -9,6 +9,12 @@ public sealed class PermissionAuthorizationHandler
         AuthorizationHandlerContext context,
         PermissionRequirement requirement)
     {
+        if (context.User.IsInRole("SUPERADMIN"))
+        {
+            context.Succeed(requirement);
+            return Task.CompletedTask;
+        }
+
         var hasPermission = context.User
             .FindAll("permission")
             .Any(x =>
@@ -18,9 +24,7 @@ public sealed class PermissionAuthorizationHandler
                     StringComparison.OrdinalIgnoreCase));
 
         if (hasPermission)
-        {
             context.Succeed(requirement);
-        }
 
         return Task.CompletedTask;
     }

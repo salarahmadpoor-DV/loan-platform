@@ -2,7 +2,6 @@ using Matchi.Application.Common.Interfaces;
 using Matchi.Domain.Entities;
 using Matchi.Domain.Interfaces;
 using MediatR;
-using Microsoft.Extensions.Configuration;
 
 namespace Matchi.Application.Features.Auth.Commands.VerifyOtp;
 
@@ -13,20 +12,20 @@ public sealed class VerifyOtpCommandHandler
     private readonly IOtpService _otpService;
     private readonly IJwtTokenService _jwtTokenService;
     private readonly IUserRoleRepository _userRoleRepository;
-    private readonly IConfiguration _configuration;
+    private readonly ISuperAdminConfiguration _superAdminConfiguration;
 
     public VerifyOtpCommandHandler(
         IUserRepository userRepository,
         IUserRoleRepository userRoleRepository,
         IOtpService otpService,
         IJwtTokenService jwtTokenService,
-        IConfiguration configuration)
+        ISuperAdminConfiguration superAdminConfiguration)
     {
         _userRepository = userRepository;
         _userRoleRepository = userRoleRepository;
         _otpService = otpService;
         _jwtTokenService = jwtTokenService;
-        _configuration = configuration;
+        _superAdminConfiguration = superAdminConfiguration;
     }
 
     public async Task<AuthResultDto> Handle(
@@ -73,11 +72,8 @@ public sealed class VerifyOtpCommandHandler
             .GetRoleCodesByUserIdAsync(user.Id, cancellationToken))
             .ToList();
 
-        // The bootstrap SuperAdmin is configured outside source control and is
-        // granted only after successful OTP verification of the configured mobile.
-        var configuredSuperAdminMobile =
-            _configuration["Admin:SuperAdminMobile"]?.Trim();
-
+        // Grant the bootstrap role only after successful OTP verification.
+        var configuredSuperAdminMobile = _superAdminConfiguration.Mobile;
         if (!string.IsNullOrWhiteSpace(configuredSuperAdminMobile)
             && string.Equals(
                 normalizedMobile,

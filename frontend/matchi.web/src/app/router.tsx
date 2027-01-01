@@ -1,6 +1,7 @@
 import { Navigate, Route, Routes } from "react-router-dom";
 import { LoginPage } from "../features/auth/pages/LoginPage";
 import { AdminDashboardPage } from "../features/admin/dashboard/pages/AdminDashboardPage";
+import { AdminSectionPlaceholderPage } from "../features/admin/shared/pages/AdminSectionPlaceholderPage";
 import { ProviderJoinPage } from "../features/auth/pages/ProviderJoinPage";
 import { ProviderOnboardPage } from "../features/provider/profile/pages/ProviderOnboardPage";
 import { ProviderOfferingsPage } from "../features/provider/offerings/pages/ProviderOfferingsPage";
@@ -61,6 +62,10 @@ export function AppRouter() {
           <Route path="/admin" element={<AdminLayout />}>
             <Route index element={<Navigate to="dashboard" replace />} />
             <Route path="dashboard" element={<AdminDashboardPage />} />
+            <Route path="requests" element={<AdminSectionPlaceholderPage />} />
+            <Route path="users" element={<AdminSectionPlaceholderPage />} />
+            <Route path="transactions" element={<AdminSectionPlaceholderPage />} />
+            <Route path="audit" element={<AdminSectionPlaceholderPage />} />
           </Route>
         </Route>
       </Route>

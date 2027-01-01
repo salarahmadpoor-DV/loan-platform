@@ -10,7 +10,7 @@ public static class DatabaseSeeder
     public static async Task SeedAsync(MatchiDbContext context, ILogger? logger = null)
     {
         var userRole = await EnsureRoleAsync(context, "USER", "کاربر", "Authenticated marketplace user");
-        var adminRole = await EnsureRoleAsync(context, "ADMIN", "مدیر سیستم", "مدیر سیستم با دسترسی کامل");
+        var adminRole = await EnsureRoleAsync(context, "ADMIN", "مدیر سیستم", "Permission-scoped administrative role");
 
         var selfService = new[]
         {
@@ -41,9 +41,10 @@ public static class DatabaseSeeder
                 await EnsureRolePermissionAsync(context, userRole.Id, permission.Id);
         }
 
-        var demoUser =
-            await context.Users
-                .FirstOrDefaultAsync(x => x.Mobile == "09120000000");
+        // Demo data may still use this account as the owner of sample business data.
+        // It is deliberately not assigned the ADMIN role.
+        var demoUser = await context.Users
+            .FirstOrDefaultAsync(x => x.Mobile == "09120000000");
 
         if (demoUser is null)
         {
@@ -52,24 +53,6 @@ public static class DatabaseSeeder
             demoUser.VerifyMobile();
 
             await context.Users.AddAsync(demoUser);
-            await context.SaveChangesAsync();
-        }
-
-        var userRoleExists =
-            await context.UserRoles
-                .AnyAsync(x =>
-                    x.UserId == demoUser.Id &&
-                    x.RoleId == adminRole.Id);
-
-        if (!userRoleExists)
-        {
-            await context.UserRoles.AddAsync(new UserRole
-            {
-                UserId = demoUser.Id,
-                RoleId = adminRole.Id,
-                CreateDate = DateTime.UtcNow
-            });
-
             await context.SaveChangesAsync();
         }
 

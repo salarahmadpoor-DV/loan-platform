@@ -6,8 +6,9 @@ using Microsoft.AspNetCore.Authorization;
 namespace Matchi.Api.Authorization;
 
 /// <summary>
-/// Succeeds when the authenticated user owns a Provider row or has an
-/// explicitly assigned ADMIN or SUPERADMIN role.
+/// Succeeds when the authenticated user owns a Provider row or has the
+/// explicit SUPERADMIN role. ADMIN access must be granted by the relevant
+/// permission policies rather than by a blanket workspace bypass.
 /// </summary>
 public sealed class ProviderProfileAuthorizationHandler
     : AuthorizationHandler<ProviderProfileRequirement>
@@ -30,8 +31,7 @@ public sealed class ProviderProfileAuthorizationHandler
         if (context.User.Identity?.IsAuthenticated != true)
             return;
 
-        if (context.User.IsInRole("ADMIN")
-            || context.User.IsInRole("SUPERADMIN"))
+        if (context.User.IsInRole("SUPERADMIN"))
         {
             context.Succeed(requirement);
             return;

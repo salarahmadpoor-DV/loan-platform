@@ -12,20 +12,20 @@ public sealed class VerifyOtpCommandHandler
     private readonly IOtpService _otpService;
     private readonly IJwtTokenService _jwtTokenService;
     private readonly IUserRoleRepository _userRoleRepository;
-    private readonly ISuperAdminConfiguration _superAdminConfiguration;
+    private readonly ISuperAdminProvisioningService _superAdminProvisioningService;
 
     public VerifyOtpCommandHandler(
         IUserRepository userRepository,
         IUserRoleRepository userRoleRepository,
         IOtpService otpService,
         IJwtTokenService jwtTokenService,
-        ISuperAdminConfiguration superAdminConfiguration)
+        ISuperAdminProvisioningService superAdminProvisioningService)
     {
         _userRepository = userRepository;
         _userRoleRepository = userRoleRepository;
         _otpService = otpService;
         _jwtTokenService = jwtTokenService;
-        _superAdminConfiguration = superAdminConfiguration;
+        _superAdminProvisioningService = superAdminProvisioningService;
     }
 
     public async Task<AuthResultDto> Handle(
@@ -68,21 +68,16 @@ public sealed class VerifyOtpCommandHandler
             "USER",
             cancellationToken);
 
-        var roles = (await _userRoleRepository
-            .GetRoleCodesByUserIdAsync(user.Id, cancellationToken))
-            .ToList();
-
-        // Grant the bootstrap role only after successful OTP verification.
-        var configuredSuperAdminMobile = _superAdminConfiguration.Mobile;
-        if (!string.IsNullOrWhiteSpace(configuredSuperAdminMobile)
-            && string.Equals(
-                normalizedMobile,
-                configuredSuperAdminMobile,
-                StringComparison.Ordinal))
+        if (user.IsMobileVerified)
         {
-            roles.Add("SUPERADMIN");
+            await _superAdminProvisioningService.EnsureSuperAdminAsync(
+                user.Id,
+                user.Mobile,
+                cancellationToken);
         }
 
+        var roles = await _userRoleRepository
+            .GetRoleCodesByUserIdAsync(user.Id, cancellationToken);
         var permissions = await _userRoleRepository
             .GetPermissionCodesByUserIdAsync(user.Id, cancellationToken);
 

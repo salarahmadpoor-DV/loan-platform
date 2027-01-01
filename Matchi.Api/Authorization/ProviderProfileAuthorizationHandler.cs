@@ -6,8 +6,8 @@ using Microsoft.AspNetCore.Authorization;
 namespace Matchi.Api.Authorization;
 
 /// <summary>
-/// Succeeds when the authenticated user owns a Provider row (<c>Providers.UserId</c>)
-/// or has the ADMIN role. Does not use a JWT <c>PROVIDER</c> registration role.
+/// Succeeds when the authenticated user owns a Provider row or has an
+/// explicitly assigned ADMIN or SUPERADMIN role.
 /// </summary>
 public sealed class ProviderProfileAuthorizationHandler
     : AuthorizationHandler<ProviderProfileRequirement>
@@ -30,7 +30,8 @@ public sealed class ProviderProfileAuthorizationHandler
         if (context.User.Identity?.IsAuthenticated != true)
             return;
 
-        if (context.User.IsInRole("ADMIN"))
+        if (context.User.IsInRole("ADMIN")
+            || context.User.IsInRole("SUPERADMIN"))
         {
             context.Succeed(requirement);
             return;
@@ -41,8 +42,10 @@ public sealed class ProviderProfileAuthorizationHandler
         if (!long.TryParse(userIdValue, out var userId))
             return;
 
-        var cancellation = _httpContextAccessor.HttpContext?.RequestAborted ?? CancellationToken.None;
+        var cancellation = _httpContextAccessor.HttpContext?.RequestAborted
+            ?? CancellationToken.None;
         var provider = await _providers.GetByUserIdAsync(userId, cancellation);
+
         if (provider is not null)
             context.Succeed(requirement);
     }

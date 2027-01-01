@@ -1,5 +1,6 @@
 import { Navigate, Route, Routes } from "react-router-dom";
 import { LoginPage } from "../features/auth/pages/LoginPage";
+import { AdminDashboardPage } from "../features/admin/dashboard/pages/AdminDashboardPage";
 import { ProviderJoinPage } from "../features/auth/pages/ProviderJoinPage";
 import { ProviderOnboardPage } from "../features/provider/profile/pages/ProviderOnboardPage";
 import { ProviderOfferingsPage } from "../features/provider/offerings/pages/ProviderOfferingsPage";
@@ -38,6 +39,8 @@ import { CustomerLayout } from "../layouts/CustomerLayout";
 import { ProviderLayout } from "../layouts/ProviderLayout";
 import { PublicLayout } from "../layouts/PublicLayout";
 import { RequireAuth } from "../shared/auth/RequireAuth";
+import { RequireAdmin } from "../shared/auth/RequireAdmin";
+import { AdminLayout } from "../layouts/AdminLayout";
 import { RequireWorkspace } from "../shared/auth/RequireWorkspace";
 import { useWorkspaceAccess } from "../shared/auth/useWorkspaceAccess";
 import { LoadingState } from "../shared/ui/LoadingState";
@@ -53,6 +56,14 @@ function RedirectToDefaultWorkspace() {
 export function AppRouter() {
   return (
     <Routes>
+      <Route element={<RequireAuth />}>
+        <Route element={<RequireAdmin />}>
+          <Route path="/admin" element={<AdminLayout />}>
+            <Route index element={<Navigate to="dashboard" replace />} />
+            <Route path="dashboard" element={<AdminDashboardPage />} />
+          </Route>
+        </Route>
+      </Route>
       <Route element={<PublicLayout />}>
         <Route path="/" element={<PublicHomePage />} />
         <Route path="/login" element={<LoginPage />} />

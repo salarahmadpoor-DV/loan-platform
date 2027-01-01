@@ -2,6 +2,7 @@ using Matchi.Application.Common.Interfaces;
 using Matchi.Domain.Entities;
 using Matchi.Infrastructure.Persistence;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Configuration;
 
 namespace Matchi.Infrastructure.Services;
 

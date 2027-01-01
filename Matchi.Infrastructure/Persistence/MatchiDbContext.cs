@@ -12,6 +12,7 @@ public sealed class MatchiDbContext : DbContext
     {
     }
 
+    public DbSet<AuditLog> AuditLogs => Set<AuditLog>();
     public DbSet<User> Users => Set<User>();
     public DbSet<Customer> Customers => Set<Customer>();
     public DbSet<Role> Roles => Set<Role>();
